@@ -143,7 +143,7 @@ $result | Select-Object Summary
 | 完毕 | `PASS TURN TO ai` | `return # 轮到对方` |
 | 为盼 | `PASS TURN TO ai EXPECT '知悉。' THEN DELIVER` | `'知悉。'; $job \| Wait-Job \| Receive-Job` |
 
-## 四、模块命令，54 个
+## 四、模块命令，55 个
 
 | 用语 | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -169,6 +169,7 @@ $result | Select-Object Summary
 | 入栈 | `INSERT INTO stack AS CASE WHEN passed THEN READY ELSE DRAFT END` | `$x.State = if ($x.Approved -eq 'passed') { 'ready' } else { 'draft' }` |
 | 补栈 | `INSERT INTO stack VALUES ('印本') AS DRAFT AFTER stack 2` | `$stack.Insert(2, @{ Item = '印本'; State = 'draft' })` |
 | 转栈 | `DO sample ON stack 2 THEN ASK user` | `Copy-Item page.html samples/2.html` |
+| 出样 | `DO sample ON stack 3 -- 只供查看，不改动` | `New-Sample 3 \| Out-Host` |
 | 悬置 | `PAUSE stack 2 UNTIL user ANSWERS RETURNING ask, advice` | `$stack \| Where-Object State -eq pending \| Select-Object Id, Ask, Advice` |
 | 注栈 | `MARK stack BY CONFIDENCE ONLY WHERE changed` | `Write-Host $new -ForegroundColor Blue # 或 Red、Gray` |
 | 闯 | `DO advice ON stack 4 ON DOUBT DECIDE` | `$pending \| Where-Object Advice \| ForEach-Object { $_.State = 'ready' }` |
@@ -200,4 +201,4 @@ $result | Select-Object Summary
 | 遣 | `DO search BY helper RETURNING result ONLY` | `$job = Start-Job { Find-Record '旧档' }` |
 | 候 | `PAUSE stack 1 UNTIL pictures = '已齐' THEN DO test` | `while (-not (Test-Path pictures)) { Start-Sleep 60 }; Test-It $it` |
 | 定时 | `DO report EVERY DAY AT '08:00'` | `Register-ScheduledJob -Name report -Trigger (New-JobTrigger -Daily -At 8am) -ScriptBlock { Get-Progress }` |
-| 限额 | `SET limit = '半时辰' THEN REPORT BEFORE limit` | `$null = Wait-Job $job -Timeout 3600` |
+| 限额 | `SET limit = '半小时' THEN REPORT BEFORE limit` | `$null = Wait-Job $job -Timeout 1800` |
