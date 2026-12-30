@@ -1,4 +1,5 @@
 """由 SKILL.md 生成 prompts/system.md，并核对各份的一致与字数。
+80 令的表在 SKILL.md、references/classic.md 和 prompts/compact.md 三处，须全同。
 
 python scripts/build.py          重新生成并核对
 python scripts/build.py --check  只核对，不改文件
@@ -10,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIMITS = {'prompts/compact.md': 5000, 'prompts/mini.md': 1500}
 START, STOP = '<!-- 用法表起 -->\n', '<!-- 用法表止 -->'
+NEW, END = '<!-- 模块表起 -->\n', '<!-- 模块表止 -->'
 
 
 def read(name):
@@ -26,13 +28,16 @@ def rows(skill):
 
 
 def system(skill):
-    body = skill.split('---\n', 2)[2].split('## 六、查考')[0]
-    return body.replace(START, '').replace(STOP, '').strip() + '\n'
+    body = skill.split('---\n', 2)[2].split('## 十三、查考')[0]
+    for mark in (START, STOP, NEW, END):
+        body = body.replace(mark, '')
+    body = re.sub(r'照 \[references/classic.md\]\([^)]+\) 办，也就是', '照', body)
+    return body.replace('当初的几条规则', '第二、三、八、十一节的规则').strip() + '\n'
 
 
 def compact(old, table):
-    head = old.split('【用法表】')[0]
-    return head + '【用法表】用语｜话例｜管到哪里\n' + '\n'.join('｜'.join(r) for r in table) + '\n'
+    head = old.rsplit('【用法表】', 1)[0]
+    return head + '【用法表】80 个基本命令：用语｜话例｜管到哪里\n' + '\n'.join('｜'.join(r) for r in table) + '\n'
 
 
 def main():
@@ -57,6 +62,12 @@ def main():
         bad.append('name 应为 ai-wenyan')
     if len(description) > 1024:
         bad.append(f'description 有 {len(description)} 字，超过 1024')
+    if between(read('references/classic.md')) != between(skill):
+        bad.append('references/classic.md 的用法表与 SKILL.md 不一致')
+    fresh = [r.strip('|').split('|') for r in skill.split(NEW)[1].split(END)[0].strip().splitlines()[2:]]
+    if any(len(r) != 5 or not all(c.strip() for c in r) for r in fresh):
+        bad.append('模块命令表有缺栏')
+    print(f'模块命令 {sum(len(r[1].split("、")) for r in fresh)} 个，{len(fresh)} 行')
     if len(table) != 80:
         bad.append(f'用法表有 {len(table)} 条，应为 80')
     for file, limit in LIMITS.items():
