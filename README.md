@@ -11,13 +11,13 @@
 命令分为两类，默认同时启用。
 
 - **基本命令，80 个。** 用于交代单项任务，说明范围、顺序以及是否需要请示。
-- **模块命令，45 个。** 用于管理多项任务，可以记录哪些内容已经批准、哪些需要用户答复、哪些被遗漏。命令分为出入、批准、底、存档、栈管理和路六个模块。
+- **模块命令，54 个。** 用于管理多项任务，可以记录哪些内容已经批准、哪些需要用户答复、哪些被遗漏。命令分为出入、批准、底、存档、栈管理、路和器七个模块。
 
 如果只想使用 80 个基本命令，请输入“**从旧**”。在从旧状态下使用模块命令时，AI 会先询问是否退出从旧状态。
 
 **用文言工作。** 入言以后，AI 也用简短的文言回答。对用户来说，使用文言是一种工作规范，而不是强制要求，说“嗯，好”也没有关系。这种能力是在使用中逐渐学会的，用得久了，自然会习惯在入言时都用文言。就实际效果而言，双方都用文言时，协作最为流畅。引号“”中的内容默认不受文体限制。
 
-**[下载 v1.0](https://github.com/rcswex/ai-wenyan/releases/tag/v1.0)**　·　[用法说明书（PDF）](manual/协作文言用法说明书.pdf)　·　[英文版 en-aiwl](https://github.com/rcswex/en-aiwl)　·　[《未来汉语》网站](https://rcswex.github.io/chinese2050/)　·　[《未来汉语》仓库](https://github.com/rcswex/chinese2050)
+**[下载 v1.1](https://github.com/rcswex/ai-wenyan/releases/tag/v1.1)**　·　[用法说明书（PDF）](manual/协作文言用法说明书.pdf)　·　[英文版 en-aiwl](https://github.com/rcswex/en-aiwl)　·　[《未来汉语》网站](https://rcswex.github.io/chinese2050/)　·　[《未来汉语》仓库](https://github.com/rcswex/chinese2050)
 
 ## 基本命令，80 个
 
@@ -138,7 +138,7 @@ AI　　已推，13:57 毕。……此次之“钦”已用尽。日后再推，
 
 最终成果包括[网页](examples/还有几天/还有几天.html)、[说明](examples/还有几天/说明.md)和[日历文件](examples/还有几天/日子.ics)，完整对话见[实录](examples/还有几天/实录.md)。这个实例于 2026 年 12 月 30 日实际运行。用户的话由编者拟定，每次都是在看到 AI 的上一次回答后再发送，表中的日期是虚构的。参与运行的 AI 是 Claude，可读写文件、上网、使用浏览器，发布位置是本机的一个 git 仓库。其他 AI 工具能完成多少工作，取决于工具自身的功能；无法完成的部分，AI 应当向用户说明。
 
-## 模块命令，45 个
+## 模块命令，54 个
 
 可以根据需要逐个学习各模块。每个命令的话例和反例见[模块命令表](SKILL.md#十模块命令)。
 
@@ -183,7 +183,7 @@ AI　　已推，13:57 毕。……此次之“钦”已用尽。日后再推，
 从提出想法到写入正式版本，每个条目需要经过以下步骤：
 
 ```text
-进栈　　　　转栈　　　　准了，入栈　　　封栈　　　　冲刺，释出
+进栈　　　　转栈　　　　准了，入栈　　　封栈　　　　冲刺
 草稿　──→　在转　──→　备好　────→　已封　──→　正式版本
 　　　　　　　│　　　　　↑
 　　　　　　待答　　　　闯
@@ -204,7 +204,7 @@ AI　　已推，13:57 毕。……此次之“钦”已用尽。日后再推，
 | 列栈、排栈、查栈、捞 | 列出条目；重新排序；检查遗漏；找回遗漏 |
 | 栈顶、栈底 | 第一条；最后一条 |
 | 大栈、巨栈、爆栈 | 100 条；1000 条；容量不足 |
-| 释出 | 生成正式版本，交付给用户 |
+| 释出 | 按现状输出临时版本，供用户查看，不改变条目的状态。正式版本由封栈和冲刺产生 |
 
 ### 路
 
@@ -213,7 +213,25 @@ AI　　已推，13:57 毕。……此次之“钦”已用尽。日后再推，
 | 主路、支路 | 原来的工作；用“并开一路”新开的工作 |
 | 并路 | 把支路的成果和记录并入主路，并报告条目数量 |
 
+### 器
+
+这个模块用于管理工具、技能和子代理，是为目前的 AI 工具而设的，两本书都没有收录。工具名称可以保留外文，例如 cmd、PowerShell、Excel 和 CAD。
+
+| 命令 | 作用 |
+| --- | --- |
+| 列器 | 列出可用的工具和技能，以及尚未登录或缺少的 |
+| 接 | “此栈，接日历”只允许这个栈使用日历。没有规定权限时，使用工具的默认权限 |
+| 只读、可写 | 规定工具的权限：只能查看，不能修改；允许写入，也用于解除“只读” |
+| 断器 | 收回使用许可，可以只针对某个栈或某个条目，例如“对栈三，断器 CAD，接 MATLAB。”。用户没有要求时，工具一直接着 |
+| 遣 | 另派一个子代理办理，只带回结果 |
+| 候、定时 | 等指定的事情发生后再办理；在指定的时间办理 |
+| 限额 | 限制时间、次数或花费，快用完时先报告 |
+
+这些命令只约束 AI 的做法，不能代替平台的权限。删除、付款和对外发布仍然需要“钦了”。
+
 ### 从五个想法到第二版
+
+这次运行使用的是 v1.0，当时“释出”表示生成正式版本；从 v1.1 起，正式版本由“冲刺”产生，“释出”只是临时查看。
 
 这个实例在同一天运行，条件相同。用户的话共 11 条、368 字。
 
@@ -289,7 +307,7 @@ AI　　推好了。……存了，三处……算，而且夸得不轻。当妈
 | 使用环境 | 安装方法 |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/ai-wenyan ~/.claude/skills/ai-wenyan` |
-| Claude 网页版、桌面版 | 下载 [ai-wenyan-v1.0.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.0/ai-wenyan-v1.0.zip)，不必解压，在技能页面上传 |
+| Claude 网页版、桌面版 | 下载 [ai-wenyan-v1.1.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.1/ai-wenyan-v1.1.zip)，不必解压，在技能页面上传 |
 | ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer，上传同一个 zip |
 | ChatGPT Plus、Pro | 将 [compact.md](prompts/compact.md) 粘贴到自定义指令中，上限 5000 字符 |
 | ChatGPT 免费版、Go | 将 [mini.md](prompts/mini.md) 粘贴到自定义指令中，上限 1500 字符 |
@@ -356,36 +374,40 @@ AIWL（AI Working Language）是协作文言的英文版。两者规则相同，
 
 | 协作文言 | AIWL | 协作文言 | AIWL |
 | --- | --- | --- | --- |
-| 入言 | ENTER | 注栈 | MARK STACK |
-| 出言 | LEAVE | 闯 | PLUNGE |
-| 从旧 | BASICS ONLY | 试闯 | TRY PLUNGE |
-| 可 | DRAFT IT | 彩排 | REHEARSE |
-| 准 | PASSED | 通闯 | FULL PLUNGE |
-| 钦了 | GRANTED | 决行 | EXECUTE |
-| 底 | BASE | 填实 | INK IN |
-| 实底 | HARD BASE | 封栈 | SEAL STACK |
-| 虚底 | SOFT BASE | 回取 | PULL |
-| 内底 | INNER BASE | 列栈 | LIST STACK |
-| 外底 | OUTER BASE | 排栈 | SORT STACK |
-| 存档 | ARCHIVE | 栈顶 | STACK TOP |
-| 刷档 | FLUSH | 栈底 | STACK BOTTOM |
-| 读档 | READ BACK | 查栈 | CHECK STACK |
-| 收好 | PACK UP | 捞 | FISH |
-| 积压 | BACKLOG | 大栈 | BIG STACK |
-| 消 | SETTLE | 巨栈 | GIANT STACK |
-| 撤销 | UNDO | 爆栈 | OVERFLOW |
-| 进栈 | NEW TO STACK | 释出 | ISSUE |
-| 入栈 | STACK IT | 主路 | MAIN TRACK |
-| 补栈 | SLOT IN | 支路 | SIDE TRACK |
-| 转栈 | SAMPLE FIRST | 并路 | MERGE TRACK |
-| 悬置 | PENDING |  |  |
+| 入言 | ENTER | 通闯 | FULL PLUNGE |
+| 出言 | LEAVE | 决行 | EXECUTE |
+| 从旧 | BASICS ONLY | 填实 | INK IN |
+| 可 | DRAFT IT | 封栈 | SEAL STACK |
+| 准 | PASSED | 回取 | PULL |
+| 钦了 | GRANTED | 列栈 | LIST STACK |
+| 底 | BASE | 排栈 | SORT STACK |
+| 实底 | HARD BASE | 栈顶 | STACK TOP |
+| 虚底 | SOFT BASE | 栈底 | STACK BOTTOM |
+| 内底 | INNER BASE | 查栈 | CHECK STACK |
+| 外底 | OUTER BASE | 捞 | FISH |
+| 存档 | ARCHIVE | 大栈 | BIG STACK |
+| 刷档 | FLUSH | 巨栈 | GIANT STACK |
+| 读档 | READ BACK | 爆栈 | OVERFLOW |
+| 收好 | PACK UP | 释出 | PREVIEW |
+| 积压 | BACKLOG | 主路 | MAIN TRACK |
+| 消 | SETTLE | 支路 | SIDE TRACK |
+| 撤销 | UNDO | 并路 | MERGE TRACK |
+| 进栈 | NEW TO STACK | 列器 | TOOLS |
+| 入栈 | STACK IT | 接 | PLUG IN |
+| 补栈 | SLOT IN | 只读 | READ ONLY |
+| 转栈 | SAMPLE FIRST | 可写 | MAY WRITE |
+| 悬置 | PENDING | 断器 | UNPLUG |
+| 注栈 | MARK STACK | 遣 | DISPATCH |
+| 闯 | PLUNGE | 候 | WAIT FOR |
+| 试闯 | TRY PLUNGE | 定时 | SCHEDULE |
+| 彩排 | REHEARSE | 限额 | CAP |
 
 ### AIWL 的安装方法
 
 | 使用环境 | 安装方法 |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/en-aiwl ~/.claude/skills/en-aiwl` |
-| Claude 网页版、桌面版 | 下载 [en-aiwl-v1.0.zip](https://github.com/rcswex/en-aiwl/releases/download/v1.0/en-aiwl-v1.0.zip)，不必解压，在技能页面上传 |
+| Claude 网页版、桌面版 | 下载 [en-aiwl-v1.1.zip](https://github.com/rcswex/en-aiwl/releases/download/v1.1/en-aiwl-v1.1.zip)，不必解压，在技能页面上传 |
 | ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer，上传同一个 zip |
 | ChatGPT Plus、Pro | 将 [compact.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/compact.md) 粘贴到自定义指令中，上限 5000 字符 |
 | ChatGPT 免费版、Go | 将 [mini.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/mini.md) 粘贴到自定义指令中，上限 1500 字符 |
@@ -436,13 +458,13 @@ In plain English: “Change 已过 to 过了 on the page. Touch that one spot an
 There are two kinds of command, and both are on by default.
 
 - **The 80 basic commands** govern a single instruction: how far to go, what comes first, whether to ask.
-- **The 45 module commands** govern a whole pile of work. Six modules cover entering and leaving, approval, the ledger, saving, the stack, and side tracks. They keep account of what has been approved, what is waiting on a word from you, and what has slipped through.
+- **The 54 module commands** govern a whole pile of work. Seven modules cover entering and leaving, approval, the ledger, saving, the stack, side tracks, and tools. They keep account of what has been approved, what is waiting on a word from you, and what has slipped through.
 
 **Working in Wenyan.** The AI answers in plain, terse Wenyan. For you it is a working convention, not a requirement, and “嗯，好” (“yes, fine”) will do. The skill comes with use: work this way for a while and it becomes a habit. In practice, work flows best when both sides use Wenyan throughout.
 
 To use the 80 alone, say 从旧 (*cóngjiù*, “the old way”). If you then use a module command, the AI first asks whether you really mean to leave the old way.
 
-**[Download v1.0](https://github.com/rcswex/ai-wenyan/releases/tag/v1.0)**　·　[User’s manual (PDF, in Chinese)](manual/协作文言用法说明书.pdf)　·　[The English version, en-aiwl](https://github.com/rcswex/en-aiwl)　·　[Book website](https://rcswex.github.io/chinese2050/)　·　[Book repository](https://github.com/rcswex/chinese2050)
+**[Download v1.1](https://github.com/rcswex/ai-wenyan/releases/tag/v1.1)**　·　[User’s manual (PDF, in Chinese)](manual/协作文言用法说明书.pdf)　·　[The English version, en-aiwl](https://github.com/rcswex/en-aiwl)　·　[Book website](https://rcswex.github.io/chinese2050/)　·　[Book repository](https://github.com/rcswex/chinese2050)
 
 ## The 80 basic commands
 
@@ -478,7 +500,7 @@ The first boxed session above uses all 80 commands. The user’s lines are compl
 
 The [finished page](examples/还有几天/还有几天.html) and the [full transcript](examples/还有几天/实录.md) are in this repository. It was run on 30 December 2026. The user’s lines were composed for the occasion, each after reading the reply before it, and the dates in the table are made up. The AI doing the work and giving the answers was Claude, with access to files, the web and a browser. The place it published to was a local git repository. Other tools will get as far as their own abilities allow, and should say so when they fall short.
 
-## The 45 module commands
+## The 54 module commands
 
 [The full table, in Chinese](SKILL.md#十模块命令), gives an example and a common misreading for each.
 
@@ -490,6 +512,7 @@ The [finished page](examples/还有几天/还有几天.html) and the [full trans
 | 存档 Saving | 存档, 刷档, 读档, 收好, 积压, 消, 撤销 | Record the changes, bring back everything still undecided, stop recording, undo one step. |
 | 栈管理 The stack | 进栈, 补栈, 转栈, 注栈, 悬置, 闯, 试闯, 彩排, 封栈, 查栈, 捞, 释出 and others | Take an idea from first note, through a marked-up sample, to the finished edition. |
 | 路 Tracks | 主路, 支路, 并路 | Work on a side track, then merge it back. Where the two disagree, you choose. |
+| 器 Tools | 列器, 接, 只读, 可写, 断器, 遣, 候, 定时, 限额 | Say which stack may use which tool, hold it to reading, send out a helper, wait for an event or an hour, set a limit. Made for today’s AI tools. It is in neither book. |
 
 *Qīn* (钦) was the word for what the emperor did in person. That is why it is kept for the steps that cannot be taken back. Once you have answered 钦了, an AI that can publish does so. One that cannot prepares the command for you to run.
 
@@ -515,7 +538,7 @@ There is one master text, [SKILL.md](SKILL.md). Claude, ChatGPT and Gemini read 
 | Where | How |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/ai-wenyan ~/.claude/skills/ai-wenyan` |
-| Claude on the web or desktop | Download [ai-wenyan-v1.0.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.0/ai-wenyan-v1.0.zip) and upload it on the skills page, without unpacking it |
+| Claude on the web or desktop | Download [ai-wenyan-v1.1.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.1/ai-wenyan-v1.1.zip) and upload it on the skills page, without unpacking it |
 | ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer, and pick the same zip |
 | ChatGPT Plus, Pro | Paste [compact.md](prompts/compact.md) into custom instructions (limit 5,000 characters) |
 | ChatGPT Free, Go | Paste [mini.md](prompts/mini.md) into custom instructions (limit 1,500 characters) |

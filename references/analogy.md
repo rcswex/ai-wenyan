@@ -22,6 +22,8 @@ AI-SQL 保留了 SQL 原有的写法，并增加了以下内容。其他大写�
 | `TRACK` | 在主路之外另开的一条工作线 |
 | `APPROVE, GRANT … ONCE` | 批准起草或并入，或者批准发布一次 |
 | `DELIVER, PUBLISH` | 交付给用户，或对外发布 |
+| `GRANT USE, SELECT ON … TO stack` | 允许某个栈使用某个工具，或者只能查看 |
+| `EVERY DAY AT` | 在指定的时间执行 |
 
 ## 一、假想的数据表
 
@@ -141,7 +143,7 @@ $result | Select-Object Summary
 | 完毕 | `PASS TURN TO ai` | `return # 轮到对方` |
 | 为盼 | `PASS TURN TO ai EXPECT '知悉。' THEN DELIVER` | `'知悉。'; $job \| Wait-Job \| Receive-Job` |
 
-## 四、模块命令，45 个
+## 四、模块命令，54 个
 
 | 用语 | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -186,7 +188,16 @@ $result | Select-Object Summary
 | 大栈 | `WHEN COUNT(stack) = 100 OPEN NEW stack` | `if ($stack.Count -ge 100) { New-Stack }` |
 | 巨栈 | `WHEN COUNT(stack) = 1000 OPEN NEW giant_stack` | `$giant = 1..10 \| ForEach-Object { New-Stack }` |
 | 爆栈 | `WHEN stack > capacity SAY '爆栈'` | `if ($size -gt $limit) { throw '爆栈' }` |
-| 释出 | `DELIVER stack WHERE sealed -- 不等于发布` | `Copy-Item build/book.pdf handover/` |
+| 释出 | `SELECT * FROM stack -- 只供查看` | `Copy-Item draft/book.pdf preview/` |
 | 主路 | `SELECT * FROM TRACK 1` | `git switch main` |
 | 支路 | `SELECT * FROM TRACK 2` | `git switch side` |
 | 并路 | `MERGE TRACK 2 INTO TRACK 1 ON CONFLICT ASK user` | `$side.Count; git merge side # 不一致处，由用户选` |
+| 列器 | `SELECT name, state FROM tools` | `Get-Tool \| Select-Object Name, State` |
+| 接 | `GRANT USE ON calendar TO stack 1` | `$stack[1].Tools += '日历'` |
+| 只读 | `GRANT SELECT ON calendar TO stack 1` | `$cal = [IO.File]::OpenRead('日历.ics')` |
+| 可写 | `GRANT INSERT, UPDATE ON calendar TO stack 1 -- 不含删除` | `$cal = [IO.File]::OpenWrite('日历.ics')` |
+| 断器 | `REVOKE ALL ON calendar FROM stack 1` | `$cal.Dispose()` |
+| 遣 | `DO search BY helper RETURNING result ONLY` | `$job = Start-Job { Find-Record '旧档' }` |
+| 候 | `PAUSE stack 1 UNTIL pictures = '已齐' THEN DO test` | `while (-not (Test-Path pictures)) { Start-Sleep 60 }; Test-It $it` |
+| 定时 | `DO report EVERY DAY AT '08:00'` | `Register-ScheduledJob -Name report -Trigger (New-JobTrigger -Daily -At 8am) -ScriptBlock { Get-Progress }` |
+| 限额 | `SET limit = '半时辰' THEN REPORT BEFORE limit` | `$null = Wait-Job $job -Timeout 3600` |
