@@ -29,38 +29,24 @@ li:last-child { border-bottom: 1px solid var(--line); }
 .left b { font-size: 2.75rem; line-height: 1.1; color: var(--red); font-variant-numeric: tabular-nums; }
 @media (max-width: 400px) { li { gap: 4px 8px; } .left b { font-size: 2.5rem; } }
 .now .left { color: var(--red); font-weight: 700; }
-.soon { font-weight: 700; }
 .past .left b { font-size: 1.875rem; color: inherit; }
 .bad .left { color: var(--red); }
 button { flex: none; font: inherit; font-size: 1.375rem; color: var(--ink); padding: 8px 20px; background: var(--key);
   border: 1px solid var(--edge); border-radius: 6px; cursor: pointer; }
 #how, #say { margin: 12px 0 0; }
-#print { margin-left: auto; }
-#paper { display: none; }
-@media print {
-  :root { color-scheme: light; --bg: #fff; --ink: #000; --soft: #000; --line: #999; }
-  @page { margin: 18mm 16mm; }
-  main { display: none; }
-  #paper { display: block; }
-}
-#paper h2 { margin: 0 0 6mm; font-size: 34pt; line-height: 1.2; }
-#paper li { padding: 4mm 0; font-size: 26pt; line-height: 1.25; break-inside: avoid; }
-#paper .when { margin-left: auto; text-align: right; font-weight: 700; }
-#paper .when small { display: block; font-size: 18pt; font-weight: 400; }
-#paper p { margin: 0; font-size: 16pt; }
 #say { min-height: 1.45em; color: var(--red); }
+.soon .what, .soon .left { font-weight: 700; }
 </style>
 </head>
 <body>
 <main>
   <header><h1>还有几天</h1><span id="today"></span></header>
   <ul id="list"></ul>
-  <footer><span id="source" class="what"></span><button id="print" type="button">打印</button><button id="change" type="button">换表</button></footer>
+  <footer><span id="source" class="what"></span><button id="change" type="button">换表</button></footer>
   <p id="how">要改日子，就改 日子.csv，改完点“换表”选它，就看见了。</p>
   <p id="say" role="status"></p>
   <input id="file" type="file" accept=".csv,text/csv" aria-label="挑一份 csv" hidden>
 </main>
-<section id="paper"></section>
 
 <!-- 网页自带的表，照抄 日子.csv。要换，就把下面几行整段换掉。 -->
 <script type="text/plain" id="own">
@@ -115,35 +101,23 @@ function toDay(raw) {
   return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d ? t / DAY : null;
 }
 
-// 名称里带这几个字的，过了就转到明年
-const YEARLY = /生日|纪念/;
-
-// 往后找最近的一回，照阳历。二月二十九，平年算三月一日
-function turn(day, now) {
-  if (day >= now) return day;
-  const d = new Date(day * DAY), mo = d.getUTCMonth(), date = d.getUTCDate();
-  for (let y = new Date(now * DAY).getUTCFullYear(); ; y++) {
-    const t = Date.UTC(y, mo, date) / DAY;
-    if (t >= now) return t;
-  }
-}
-
-const week = n => "星期" + "日一二三四五六"[new Date(n * DAY).getUTCDay()];
-// 名称里带这几个字的，不印到纸上
-const PRIVATE = /签证|房租/;
-
-// 纸上的日子：3月9日，下面小字写年份和星期
-function paperDay(n) {
-  const d = new Date(n * DAY), e = el("span", "when", (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日");
-  e.append(el("small", "", d.getUTCFullYear() + "年 " + week(n)));
-  return e;
-}
-
 const show = n => new Date(n * DAY).toISOString().slice(0, 10);
 
 function today() {
   const d = new Date();
   return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY;
+}
+
+const WEEK = "日一二三四五六";
+const weekday = n => "星期" + WEEK[new Date(n * DAY).getUTCDay()];
+
+// 生日和纪念日年年有，过了就转到下一次
+const yearly = name => /生日|纪念/.test(name);
+function nextTime(day, now) {
+  const d = new Date(day * DAY);
+  let y = new Date(now * DAY).getUTCFullYear(), n;
+  do n = Date.UTC(y++, d.getUTCMonth(), d.getUTCDate()) / DAY; while (n < now);
+  return n;
 }
 
 function el(tag, cls, text) {
@@ -157,39 +131,29 @@ let table = null, drawn = null;
 
 function draw() {
   const now = drawn = today();
-  $("today").textContent = "今天是 " + show(now) + " " + week(now);
+  $("today").textContent = "今天是 " + show(now) + " " + weekday(now);
   $("source").textContent = "现在看的是：" + table.name;
   // 次序：当天和未到、未定、有误、已过
   const items = table.rows.map(r => {
     if (!r.raw) return { ...r, kind: "none", rank: 1, by: 0, date: "", text: "还没定呢" };
     let day = toDay(r.raw);
     if (day === null) return { ...r, kind: "bad", rank: 2, by: 0, date: r.raw, text: "日子没写对" };
-    if (YEARLY.test(r.name)) day = turn(day, now);
+    if (day < now && yearly(r.name)) day = nextTime(day, now);
     const n = day - now, date = show(day);
-    if (n === 0) return { ...r, kind: "now", rank: 0, by: 0, date, day, text: "就是今天啦" };
-    return n > 0 ? { ...r, kind: "next", rank: 0, by: n, date, day, text: "还有", n }
+    if (n === 0) return { ...r, kind: "now", rank: 0, by: 0, date, text: "就是今天啦" };
+    return n > 0 ? { ...r, kind: "next", rank: 0, by: n, date, text: "还有", n }
                  : { ...r, kind: "past", rank: 3, by: -n, date, text: "过了", n: -n };
   }).sort((a, b) => a.rank - b.rank || a.by - b.by);
 
   $("list").replaceChildren(...items.map(i => {
-    const near = i.kind === "now" || i.kind === "next" && i.n <= 7;
-    const li = el("li", i.kind + (near ? " soon" : "")), what = el("span", "what", i.name), left = el("span", "left", i.text);
+    const soon = i.kind === "now" || i.n <= 7 && i.kind === "next";
+    const li = el("li", i.kind + (soon ? " soon" : "")), what = el("span", "what", i.name), left = el("span", "left", i.text);
     if (i.date) what.append(el("span", "date", i.date));
     if (i.n) left.append(" ", el("b", "", i.n), " 天");
     li.append(what, left);
     return li;
   }));
   if (!items.length) $("list").append(el("li", "none", "表里还没记日子呢。"));
-
-  // 打印版。贴着不动的纸，不写还有几天，过了的也不印。来客看得见，签证、房租也不印
-  const ul = el("ul"), left = items.filter(i => i.kind !== "past" && !PRIVATE.test(i.name));
-  ul.append(...left.map(i => {
-    const li = el("li");
-    li.append(el("span", "what", i.name), i.day === undefined ? el("span", "when", i.text) : paperDay(i.day));
-    return li;
-  }));
-  if (!left.length) ul.append(el("li", "", "眼下没有要记的日子。"));
-  $("paper").replaceChildren(el("h2", "", "家里的日子"), ul, el("p", "", show(now) + " 打的。日子有变，就再打一张。"));
 }
 
 function start() {
@@ -208,7 +172,6 @@ function decode(bytes) {
   catch { return new TextDecoder("gb18030").decode(bytes); }
 }
 
-$("print").onclick = () => window.print();
 $("change").onclick = () => $("file").click();
 $("file").onchange = async e => {
   const file = e.target.files[0];
@@ -232,6 +195,5 @@ document.addEventListener("visibilitychange", check);
 
 start();
 </script>
-
 </body>
 </html>

@@ -5,180 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>还有几天</title>
 <style>
-/* 字要大，母亲也看。颜色跟着设备的深浅走。 */
-:root { color-scheme: light dark;
-  --bg: #f6f3ec; --ink: #2b2925; --soft: #5a544a; --line: #ddd6c8; --red: #a33a22; --key: #fff; --edge: #8f8776; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #1d1b18; --ink: #f0ebe0; --soft: #bdb5a6; --line: #3d3932; --red: #ff9b7d; --key: #2d2a25; --edge: #8a8272; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink);
-  font: 1.5rem/1.45 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
-header, li, footer { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
-header { flex-wrap: wrap; }
-h1 { margin: 0; font-size: 2.25rem; }
-#today, .date, footer, #how, #say { font-size: 1.25rem; }
-#today, .date, footer, #how, .past, .none { color: var(--soft); }
-ul { list-style: none; margin: 20px 0; padding: 0; }
-li { flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--line); }
-li:last-child { border-bottom: 1px solid var(--line); }
-.what { min-width: 0; overflow-wrap: anywhere; }
-.date { display: block; }
-.left { flex: none; margin-left: auto; }
-.left b { font-size: 2.75rem; line-height: 1.1; color: var(--red); font-variant-numeric: tabular-nums; }
-@media (max-width: 400px) { li { gap: 4px 8px; } .left b { font-size: 2.5rem; } }
-.now .left { color: var(--red); font-weight: 700; }
-.past .left b { font-size: 1.875rem; color: inherit; }
-.bad .left { color: var(--red); }
-button { flex: none; font: inherit; font-size: 1.375rem; color: var(--ink); padding: 8px 20px; background: var(--key);
-  border: 1px solid var(--edge); border-radius: 6px; cursor: pointer; }
-#how, #say { margin: 12px 0 0; }
-#say { min-height: 1.45em; color: var(--red); }
+:root{color-scheme:light dark;--bg:#fafaf8;--fg:#222;--dim:#666;--line:#ddd;--hot:#a33a10;--err:#b00020}
+@media (prefers-color-scheme:dark){:root{--bg:#191a1c;--fg:#eee;--dim:#aaa;--line:#3a3b3e;--hot:#ffa070;--err:#ff8a94}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:36rem;padding:1.5rem 1rem;background:var(--bg);color:var(--fg);font:1.05rem/1.5 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+h1{margin:0;font-size:1.5rem}
+p{margin:.3rem 0}
+.dim,.date{color:var(--dim);font-size:.9rem}
+ul{list-style:none;margin:1rem 0;padding:0;border-top:1px solid var(--line)}
+li{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line)}
+li>div{min-width:0;overflow-wrap:anywhere}
+.left{flex:none;font-size:1.15rem}
+.left b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.soon .left{color:var(--hot)}
+.past,.none{color:var(--dim)}
+.past b{font-size:1.15rem;font-weight:normal}
+.bad .left,#msg{color:var(--err)}
+footer{margin-top:2rem;color:var(--dim);text-align:center}
+button{font:inherit;padding:.4rem 1rem;margin-right:.5rem;cursor:pointer}
 </style>
 </head>
 <body>
-<main>
-  <header><h1>还有几天</h1><span id="today"></span></header>
-  <ul id="list"></ul>
-  <footer><span id="source" class="what"></span><button id="change" type="button">换表</button></footer>
-  <p id="how">要改日子，就改 日子.csv，改完点“换表”选它，就看见了。</p>
-  <p id="say" role="status"></p>
-  <input id="file" type="file" accept=".csv,text/csv" aria-label="挑一份 csv" hidden>
-</main>
-
-<!-- 网页自带的表，照抄 日子.csv。要换，就把下面几行整段换掉。 -->
-<script type="text/plain" id="own">
-名称,日期
+<h1>还有几天</h1>
+<p class="dim" id="today"></p>
+<ul id="list"></ul>
+<button id="pick" type="button">换一张表</button><button id="reset" type="button">换回原来的</button>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+<p class="dim" id="source"></p>
+<p id="msg" role="status"></p>
+<footer><p>“先记着。”</p><p>哪天日子变了，先改表，再来这儿换上。</p></footer>
+<script>
+const BUILTIN = `名称,日期
 母亲生日,2027-03-09
 交房租,2027-01-01
 春节,2027-02-06
 搬家,2026-12-20
 签证到期,2027-11-02
-爸妈结婚纪念,2027-05-20
-</script>
-
-<script>
+爸妈结婚纪念,2027-05-20`;
+const KEY = 'days-left-table', TZ = 'America/New_York', DAY = 864e5;
 const $ = id => document.getElementById(id);
-const KEY = "还有几天.换表";
-const OWN = $("own").textContent.trim();
-const DAY = 86400000;
 
-// 拆 csv，认引号
-function split(text) {
-  const rows = [[""]];
-  let quoted = false;
+// 以美东日历日为准，换成 UTC 零点来相减，夏令时不影响天数
+function today() {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-US', {timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric'}).formatToParts(new Date(Date.now()))) p[x.type] = +x.value;
+  return Date.UTC(p.year, p.month - 1, p.day);
+}
+const iso = t => new Date(t).toISOString().slice(0, 10);
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   for (let i = 0; i < text.length; i++) {
-    const c = text[i], row = rows[rows.length - 1];
+    const c = text[i];
     if (quoted) {
-      if (c !== '"') row[row.length - 1] += c;
-      else if (text[i + 1] === '"') { row[row.length - 1] += c; i++; }
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
       else quoted = false;
-    }
-    else if (c === '"' && !row[row.length - 1].trim()) { quoted = true; row[row.length - 1] = ""; }
-    else if (c === ",") row.push("");
-    else if (c === "\n") rows.push([""]);
-    else if (c !== "\r") row[row.length - 1] += c;
+    } else if (c === '"' && !cell.trim()) { quoted = true; cell = ''; }
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
   }
+  if (quoted) throw Error('里头的引号少了一半');
+  row.push(cell); rows.push(row);
   return rows.map(r => r.map(s => s.trim())).filter(r => r.some(Boolean));
 }
 
-// 表头不对就返回 null
-function read(text) {
-  const rows = split(text.replace(/^\uFEFF/, ""));
-  if (!rows.length || rows[0][0] !== "名称" || rows[0][1] !== "日期") return null;
-  return rows.slice(1).map(r => ({ name: r[0] || "（没写名字）", raw: r[1] || "" }));
-}
-
-// 认四种写法。认不出或没有这一天，返回 null
-function toDay(raw) {
-  const m = raw.match(/^(\d{4})([-\/.])(\d{1,2})\2(\d{1,2})$/)
-    || raw.match(/^(\d{4})(年)(\d{1,2})月(\d{1,2})日$/);
+function parseDate(s) {
+  const m = /^(\d{4})\s*(?:([-\/.])\s*(\d{1,2})\s*\2\s*(\d{1,2})|年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日)$/.exec(s);
   if (!m) return null;
-  const [y, mo, d] = [+m[1], +m[3], +m[4]];
-  const t = new Date(Date.UTC(y, mo - 1, d));
-  return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d ? t / DAY : null;
+  const y = +m[1], mo = +(m[3] || m[5]), d = +(m[4] || m[6]), t = Date.UTC(y, mo - 1, d), u = new Date(t);
+  return u.getUTCFullYear() === y && u.getUTCMonth() === mo - 1 && u.getUTCDate() === d ? t : null;
 }
 
-const show = n => new Date(n * DAY).toISOString().slice(0, 10);
-
-function today() {
-  const d = new Date();
-  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY;
+function readTable(text) {
+  const rows = parseCsv(text), head = rows.shift() || [];
+  const n = head.indexOf('名称'), d = head.indexOf('日期');
+  if (n < 0 || d < 0) throw Error('第一行要有“名称”和“日期”这两列');
+  if (!rows.length) throw Error('里头一个日子也没有');
+  return rows.map(r => ({name: r[n] || '（忘了写名字）', raw: r[d] || '', time: parseDate(r[d] || '')}));
 }
 
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-
-let table = null, drawn = null;
-
-function draw() {
-  const now = drawn = today();
-  $("today").textContent = "今天是 " + show(now);
-  $("source").textContent = "现在看的是：" + table.name;
-  // 次序：当天和未到、未定、有误、已过
-  const items = table.rows.map(r => {
-    if (!r.raw) return { ...r, kind: "none", rank: 1, by: 0, date: "", text: "还没定呢" };
-    const day = toDay(r.raw);
-    if (day === null) return { ...r, kind: "bad", rank: 2, by: 0, date: r.raw, text: "日子没写对" };
-    const n = day - now, date = show(day);
-    if (n === 0) return { ...r, kind: "now", rank: 0, by: 0, date, text: "就是今天啦" };
-    return n > 0 ? { ...r, kind: "next", rank: 0, by: n, date, text: "还有", n }
-                 : { ...r, kind: "past", rank: 3, by: -n, date, text: "过了", n: -n };
-  }).sort((a, b) => a.rank - b.rank || a.by - b.by);
-
-  $("list").replaceChildren(...items.map(i => {
-    const li = el("li", i.kind), what = el("span", "what", i.name), left = el("span", "left", i.text);
-    if (i.date) what.append(el("span", "date", i.date));
-    if (i.n) left.append(" ", el("b", "", i.n), " 天");
-    li.append(what, left);
+let items, shownDay;
+function render() {
+  const now = shownDay = today();
+  $('today').textContent = '今天是 ' + iso(now) + '，照美东的日子算。';
+  const rank = x => x.time === null ? 1 : x.time < now ? 2 : 0;
+  const sorted = [...items].sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? b.time - a.time : (a.time || 0) - (b.time || 0)));
+  $('list').replaceChildren(...sorted.map(x => {
+    const li = document.createElement('li'), info = document.createElement('div'), left = document.createElement('div');
+    const name = document.createElement('div'), date = document.createElement('div');
+    name.textContent = x.name; date.className = 'date'; left.className = 'left';
+    info.append(name, date); li.append(info, left);
+    if (x.time === null) {
+      li.className = x.raw ? 'bad' : 'none';
+      date.textContent = x.raw;
+      left.textContent = x.raw ? '日子没写对' : '还没定';
+    } else {
+      const n = Math.round((x.time - now) / DAY), b = document.createElement('b');
+      date.textContent = iso(x.time);
+      li.className = n < 0 ? 'past' : n <= 7 ? 'soon' : '';
+      b.textContent = n ? Math.abs(n) : '今天';
+      if (n) left.append(n < 0 ? '过了 ' : '还有 ', b, ' 天'); else left.append(b);
+    }
     return li;
   }));
-  if (!items.length) $("list").append(el("li", "none", "表里还没记日子呢。"));
 }
+function show(text, source) { items = readTable(text); $('source').textContent = source; render(); }
+const showBuiltin = () => show(BUILTIN, '这是原来就有的那张表。');
+const showSaved = s => show(s.text, '这会儿看的是“' + s.name + '”，美东 ' + s.at + ' 换上的。');
 
-function start() {
-  table = { name: "自带的表", rows: read(OWN) };
+$('pick').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
   try {
-    const kept = JSON.parse(localStorage.getItem(KEY));
-    // 自带的表改过了，旧记忆作废
-    if (kept && kept.own !== OWN) localStorage.removeItem(KEY);
-    else if (kept && read(kept.text)) table = { name: kept.name, rows: read(kept.text) };
-  } catch { /* 记不住就用自带的 */ }
-  draw();
-}
-
-function decode(bytes) {
-  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
-  catch { return new TextDecoder("gb18030").decode(bytes); }
-}
-
-$("change").onclick = () => $("file").click();
-$("file").onchange = async e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  let text, rows = null;
-  try { text = decode(await file.arrayBuffer()); rows = read(text); } catch { /* 下面一并报 */ }
-  e.target.value = "";
-  if (!rows) { $("say").textContent = "这份表我看不懂，头一行得是“名称,日期”。原来的还在，没动。"; return; }
-  table = { name: file.name, rows };
-  draw();
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ own: OWN, name: file.name, text }));
-    $("say").textContent = "换好啦。";
-  } catch { $("say").textContent = "换好啦。不过浏览器记不住，下回打开还得再换一次。"; }
+    const buf = await f.arrayBuffer();
+    let text;
+    try { text = new TextDecoder('utf-8', {fatal: true}).decode(buf); }
+    catch { text = new TextDecoder('gb18030', {fatal: true}).decode(buf); }
+    const at = new Intl.DateTimeFormat('sv-SE', {timeZone: TZ, dateStyle: 'short', timeStyle: 'short'}).format(new Date(Date.now()));
+    const saved = {name: f.name, at, text};
+    showSaved(saved);
+    $('msg').textContent = '';
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); }
+    catch { $('msg').textContent = '这张表浏览器没记住。这回能看，下回得再换一次。'; }
+  } catch (err) {
+    $('msg').textContent = '“' + f.name + '”看不了，先看着刚才那张吧。' + (err instanceof TypeError ? '里头的字认不出来，另存一份 CSV 再试试' : err.message) + '。';
+  } finally { e.target.value = ''; }
+};
+$('reset').onclick = () => {
+  showBuiltin();
+  try { localStorage.removeItem(KEY); $('msg').textContent = ''; }
+  catch { $('msg').textContent = '换上的那张没清掉，下回打开可能还是它。'; }
 };
 
-// 过了零点，自己重算
-const check = () => { if (today() !== drawn) draw(); };
-setInterval(check, 30000);
-document.addEventListener("visibilitychange", check);
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
+try { if (saved) showSaved(saved); else showBuiltin(); }
+catch { showBuiltin(); $('msg').textContent = '上回换上的那张表坏了，先看原来的。要用它，就再换一次。'; }
 
-start();
+const tick = () => { if (today() !== shownDay) render(); };
+setInterval(tick, 15000);
+document.addEventListener('visibilitychange', tick);
 </script>
 </body>
 </html>

@@ -1,21 +1,23 @@
 # 协作文言（机器话）
 
-**ai-wenyan**　用文言短令同文字 AI 办事
+**ai-wenyan**　用简短的文言命令与文字 AI 协作
 
-交代 AI 办事，最费口舌的常是那几样：做到哪里为止，先办哪一件，拿不准要不要来问，做好了放在哪里。这套短令把它们各缩成两三个字，需要的时候，能大大提高效率。下面两段流程都是真跑过的。头一段里，用户前后 30 条话，共 543 字，不到十分钟，一个想法便做成了逐项试过、可以交付的网页。
+向 AI 交代任务时，通常需要说明四件事：做到什么范围、先做什么后做什么、中途是否需要请示，以及成果保存在哪里。协作文言把这些要求分别压缩成两三个字的命令，在需要的情况下，能够大大提高效率。下文的两个实例都是实际运行的记录。在第一个实例中，用户只发送了 8 条消息，共 656 字，就把一个想法变成了经过检验、可以交付的网页。
 
-> 点刺，“已过”，过了。仅此
+> 点刺，“已过”，过了
 
-照平常的话说，就是“把页面上‘已过’两个字改成‘过了’，只改这一处，别的都不要动，改完接着做原来的事”。
+这条命令的意思是：把页面上的“已过”改为“过了”，只修改这一处，其他内容保持不变，改完后继续原来的工作。
 
-命令分成两种，默认一起听。
+命令分为两类，默认同时启用。
 
-- **基本命令，80 个。** 管一句话怎样交代：做到哪里，先办哪一件，要不要来问。
-- **模块命令，44 个。** 管一整摊事情，分成出入、批准、底、存档、栈管理、路六个模块：哪几样准了，哪几样还等着一句话，哪几样漏了。
+- **基本命令，80 个。** 用于交代单项任务，说明范围、顺序以及是否需要请示。
+- **模块命令，45 个。** 用于管理多项任务，可以记录哪些内容已经批准、哪些需要用户答复、哪些被遗漏。命令分为出入、批准、底、存档、栈管理和路六个模块。
 
-只想用那 80 个，说一声“**从旧**”。从旧期间说了模块命令，AI 会先问一句，是不是确定不再从旧。
+如果只想使用 80 个基本命令，请输入“**从旧**”。在从旧状态下使用模块命令时，AI 会先询问是否退出从旧状态。
 
-[用法说明书（PDF）](manual/协作文言用法说明书.pdf)　·　[《未来汉语》网站](https://rcswex.github.io/chinese2050/)　·　[《未来汉语》仓库](https://github.com/rcswex/chinese2050)
+**用文言工作。** 入言以后，AI 也用简短的文言回答。对用户来说，使用文言是一种工作规范，而不是强制要求，说“嗯，好”也没有关系。这种能力是在使用中逐渐学会的，用得久了，自然会习惯在入言时都用文言。就实际效果而言，双方都用文言时，协作最为流畅。引号“”中的内容默认不受文体限制。
+
+[用法说明书（PDF）](manual/协作文言用法说明书.pdf)　·　[英文版 en-aiwl](https://github.com/rcswex/en-aiwl)　·　[《未来汉语》网站](https://rcswex.github.io/chinese2050/)　·　[《未来汉语》仓库](https://github.com/rcswex/chinese2050)
 
 ## 基本命令，80 个
 
@@ -43,322 +45,379 @@
 
 80 条短令根据陈文戈《未来汉语：2050年中文推演》第二版附录 A 的《协作文言（机器话）用法表》编成，见[书页 389 至 391](https://rcswex.github.io/chinese2050/pdf/book.pdf#page=397)。
 
-每个令怎样用，见[基本命令表](SKILL.md#九基本命令)。
+每个命令的用法见[基本命令表](SKILL.md#九基本命令)。
 
-### 先学这几个
+### 建议先掌握的命令
 
-| 短令 | 管什么 |
+| 短令 | 作用 |
 | --- | --- |
-| 从简 | 答话简短，事情照样做足 |
-| 仅此 | 只做到这里 |
-| 唯 | 只准这样做 |
-| 其前、其后 | 先办哪一件 |
-| 默做。可问 | 不必沿途通报，有要紧的疑问再来问 |
-| 承许 | 所提的办法都准了，可以照办 |
-| 收束 | 把做过的取舍理顺，改到可以交付 |
-| 落盘、直出 | 存成文件，或只写在对话里 |
-| 为盼 | 说完了，等你交付 |
+| 从简 | 缩短回答，任务仍完整执行 |
+| 仅此 | 限定任务范围，只处理指定的部分 |
+| 唯 | 只使用指定的方法 |
+| 其前、其后 | 指定操作的先后顺序 |
+| 默做。可问 | 工作过程中不汇报进度，确有必要时可以提问 |
+| 承许 | 同意 AI 提出的方案 |
+| 收束 | 整理成可以交付的状态 |
+| 落盘、直出 | 保存为文件；直接写在对话中 |
+| 为盼 | 表示任务已经交代完毕，等待 AI 交付 |
 
 ### 从一个想法到交付
 
-80 个基本命令都在这一段里。
-
-起初夹里只有两份文件。`日子.csv` 记着七个日子，写法不一，一条记重，两条空着。`旧备忘.txt` 是六行随手记的话。
-
-用户的话一字未改，各种标点也都用到了。AI 的答话只作删节，删处以“……”标出。
+下面的实例使用了全部 80 个基本命令。开始时，文件夹中只有两个文件：日子.csv 记录了七个日子，日期格式不统一，其中一条重复，两条没有填写日期；旧备忘.txt 共有六行。用户的话全部照录，AI 的回答有删节，删节处用“……”标出。
 
 ```text
-【开头】
-
-用户　帮我做一个网页，打开就看见每个日子还有几天。一个文件，断网能用，
-　　　日子记在 日子.csv。先别动手。从简。可懂？
-用户　后，仅美东。回应 知悉
-AI　　懂。……表已看过，未动手。
-AI　　知悉。
-
 【定办法】
 
-用户　考案。通用，不限这几个日子
-用户　考量：日子直接写进网页
-AI　　可取，也几乎是必需。双击打开的网页，浏览器一般不许它自己去读旁边的 日子.csv。
-AI　　一、只写进网页。……二、写进网页，另加“换表”按钮。……
-　　　三、网页里不存日子，每次打开都选表。……
-　　　荐第二种。尚未动手，等你定。
-用户　第二种，承许。定实。唯直出，不得落盘
-AI　　（写出七条做法，连怎样验收也在内）未落盘，网页也还没动手做
+用户　从简。可懂？制一网页，开页即见各日还有几天。单一文件，断网可用，日子载于 日
+　　　子.csv。考量：日子直接写入网页。考案。唯直出，不得落盘。后，仅美东。
+AI　　懂。先陈方案，未动工，未落盘。……日子直接写入网页，可行。……用第几种？五条
+　　　可一并答。
 
-【理材料】
-
-用户　查记 2027 年春节的日子。必核实。其后，插增
-AI　　2027 年 2 月 6 日，星期六，已插增。出处：香港天文台公历与农历对照表……
-　　　本机的农历换算却给出 2 月 7 日，两下不合，便另算了朔的时刻……故取 6 日。
-用户　日期写法拉齐。其前，消重
-AI　　先消重：“母亲生日”“妈妈生日”合为一条……后拉齐……
-用户　〈并开一路，深搜 旧备忘.txt，签证哪天到期？可问。其后，断路。〉不问
-AI　　2027 年 11 月 2 日到期。……8 月 14 日那个是旧签证的。……
-　　　断路。这个日子没有并入，表里“签证到期”仍空着，要填请说一声。
-用户　那句入材。签证回补
-用户　加响铃提醒？不值！全断念。深色模式，暂断念
+用户　第 3 种，承许，惟所选之表须由浏览器记住。通用，不限此数日。搬家之日照列于末，
+　　　房租照原样。定实，并直出。有疑可问。报时。
+AI　　知悉。方案定实如下，直出，未落盘。网页未制。……点“选表”，选任一 CSV，即时
+　　　换表，并存入浏览器（localStorage）。……若即答，13:50。
 
 【动手】
 
-用户　总报时
-用户　落盘。默做。有疑可问
-AI　　总报时：12:23。……联调、复核都已算在内，随这句交付。
+用户　1、2、4，承许。签证已对原件，2027-11-02，回补。落盘。
+　　　替之：二生日合并后，名作“母亲生日”。〈并开一路，考量：到期前响铃提醒？其后，
+　　　断路。〉
+　　　默做不问。其后，全验。为盼。
+AI　　知悉。已毕，已落盘。未提交，未发布。……网页自响，不荐。页须常开，关页即不响……
+　　　此路已断，未并入网页。
 
-【改】
+【改字，换口气】
 
-用户　且慢。页名欠佳。欲引“日子不等人”作页名
-用户　不合。或言，打开只想知道还有几天
-用户　取末四字，替之。并改：文件名。弥散
-AI　　页名定为“还有几天”。……旧名在这几份文件里已无余处。
-用户　点跳，看一眼已过的日子怎样显示。自回题
-用户　点刺，“已过”，过了。仅此
-AI　　现作“过了 6 天”。
-用户　页脚补句“改日子，改 日子.csv”。文案打磨。顺全页
-AI　　原句照用会叫人落空，因为光改 日子.csv，网页不会自己跟着变。打磨成：
-　　　“要改日子，就改 日子.csv，改完点‘换表’选它，就看见了。”
-用户　口气像家里人说话，弥漫全页。这条落忆
-AI　　未定　→　还没定呢
-　　　就是今天　→　就是今天啦
-用户　按：字要大，母亲也看。这条并记在 说明.md
-用户　启念“深色模式”。取适插增。你装浏览器了吗？装了，两种颜色都看一遍
-AI　　跟着设备的深浅走，不另设开关，免得母亲多认一个按钮。
+用户　回神。赭色甚好，留。铃，不值，全断念。日历文件，暂断念。
+　　　欲引旧备忘一句置于页脚：深搜，取适，插增。“笑也不让笑”，不合，余可入材。
+　　　点刺，“已过”，过了。仅此。自回题。
+　　　口气如家人说话，弥漫全页。按：母亲亦看此页。此条落忆。
+　　　“还有几天”之题，或言？唯直出三种。
+　　　默做，有疑必问。报态。
+AI　　在。……“已过”已作“过了”。搬家今示“过了 10 天”。……口气已弥漫全页，按
+　　　钮、提示、报错皆改。……荐第 3 题，与页脚“先记着。”相应。
 
-【岔开，再回来】
+【查证，回题】
 
-用户　岔一句，“倒数”同“倒计时”差在哪里？
-用户　断。够了。断出，回题。收束插增
-用户　报态
-AI　　网页做完，已收束。……只差回推，等你一句话。
+用户　且慢。题名、母亲生日、页脚，皆仍其旧。
+　　　点跳 日子.csv，日期写法拉齐，消重。断出，回题。
+　　　启念“日历文件”。其前，必核实：手机日历识 .ics 否？查记。
+　　　君装此项技能否？回应 知悉。
+　　　默续。
+AI　　知悉。技能已装，现正照行。……日子.csv 日期皆作 2027-03-09 之式。查重：无重
+　　　名，无重日，故无可再消。……识，然各机不一。……格式只以脚本粗查，未在手机实
+　　　试。
 
-【放手让它做】
+【说明与页脚】
 
-用户　回神
-AI　　在。
-用户　默续。整全网页和说明。自适应，自优化。网页可自收束，做完，全体自收束。
-　　　五份文件，全局自收束。默做不问
-AI　　做完了，已全局收束。……
-　　　名称里夹着引号（如 5"屏）的，以前会把后面几行吞掉，已改好。……
-　　　你没有点明要发布，这一步留着等你的话。
+用户　提醒仍旧，签证加前 90 天。母亲用安卓。
+　　　另立 说明.md，家常语气，自此弥散至网页提示。补句于页脚：“日子有变，改了表再
+　　　换上。”打磨，原句并记于 说明.md 之末。
+　　　“君”字并改为“你”，凡对外文字皆然。顺 说明.md。自适应，自优化。
+　　　断，不必再查三星。其后，自收束。
+AI　　说明.md：新立，家常语气，已顺一遍。……补一句“哪天日子变了，先改表，再来这
+　　　儿换上。”……“君”改“你”：对外各文件已查，今无“君”字。……三星一事，已
+　　　断。
 
-【交付】
+【收束，交付】
 
-用户　这一页，全体收束。臻善，臻美，冲刺
-用户　终：报时
-用户　全局收束。全验，并直出验得的结果。其后，终，落盘，回推
-用户　完毕！为盼！
-AI　　知悉。
-AI　　终：12:28，已交付。……
-　　　没验到的：真手机、Safari、火狐，以及用 Excel 开 日子.csv。……
-　　　又从远端取回一份逐一比对，内容全同。
+用户　网页、说明、日历，整全。臻善，臻美。全体收束。
+　　　此后，尔自全体自收束；三件相涉处，全局收束，全局自收束。
+　　　冲刺。总报时。不问。
+　　　终：其后，回推。
+　　　完毕！为盼！
+AI　　知悉。三件皆已收束，冲刺已毕，只余回推。……13:56，三件已交付。……拟提交并
+　　　推送至 origin 之 main……答“钦了”，即推此四件，仅此一次。
+
+用户　钦了
+AI　　已推，13:57 毕。……此次之“钦”已用尽。日后再推，另问。
 ```
 
-落忆灵不灵，要另开一次会话才知道。换一个较小的模型，只给它 [mini.md](prompts/mini.md)，再让它看 `记忆.md`。
+<img src="examples/还有几天/截图.png" width="360" alt="完成后的网页，列出六个日子各还有几天">
 
-```text
-用户　查一眼：某个日子就在明天，还有几天.html 上怎样写？另拟一句更合用的。唯直出，不得落盘
-AI　　……写「就是明天啦」，与现成的「就是今天啦」成对。家里人说话的口气也合。……
-　　　以上只是直出，没有写入任何文件。
-```
+最终成果包括[网页](examples/还有几天/还有几天.html)、[说明](examples/还有几天/说明.md)和[日历文件](examples/还有几天/日子.ics)，完整对话见[实录](examples/还有几天/实录.md)。这个实例于 2026 年 12 月 30 日实际运行。用户的话由编者拟定，每次都是在看到 AI 的上一次回答后再发送，表中的日期是虚构的。参与运行的 AI 是 Claude，可读写文件、上网、使用浏览器，发布位置是本机的一个 git 仓库。其他 AI 工具能完成多少工作，取决于工具自身的功能；无法完成的部分，AI 应当向用户说明。
 
-做成的网页在[这里](examples/还有几天/还有几天.html)，下载后双击即开。未删节的往来见[实录](examples/还有几天/实录.md)。
+## 模块命令，45 个
 
-<img src="examples/还有几天/截图.png" width="360" alt="做成的网页，列着六个日子各还有几天">
-
-这次跑于 2026 年 12 月 26 日。为了把 80 条短令走遍，用户一方的话由编者拟定，看过前一次答复再发下一次，日子也是虚拟的。办事、答话的 AI 是能读写文件、上网、开浏览器的 Claude。它的长期记忆是工作夹里的一份文件，发布处是本机的一个 git 仓库。换一个工具，能做到哪一步，要看它有没有这些本事。没有的，它该直说。
-
-## 模块命令，44 个
-
-用到哪一个模块，再学哪一个。每个令的话例和容易错会的地方，见[模块命令表](SKILL.md#十模块命令)。
+可以根据需要逐个学习各模块。每个命令的话例和反例见[模块命令表](SKILL.md#十模块命令)。
 
 ### 出入
 
-| 命令 | 管什么 |
+| 命令 | 作用 |
 | --- | --- |
-| 入言 | 调用技能，或一开始说短令，就自动入言，不必另说。出言以后，要说这一句才回来 |
-| 出言 | 停用，回到平常的 AI |
-| 从旧 | 只听 80 个基本命令 |
+| 入言 | 进入协作文言模式。开始使用短令或调用技能时，会自动入言 |
+| 出言 | 停用协作文言，恢复日常的说话方式。此后不会自动入言，需要输入“入言”或重新调用技能；输入“从简”不太规范，但 AI 同样能够理解 |
+| 从旧 | 只执行 80 个基本命令 |
 
 ### 批准
 
-| 命令 | 管什么 |
+| 命令 | 作用 |
 | --- | --- |
-| 可 | 方向对，可以起稿 |
-| 准，准了 | 这一稿定了，可以并入 |
-| 钦了 | 连删除、付款、对外发布也准了 |
+| 可 | 方向正确，可以开始起草 |
+| 准，准了 | 稿件已经定稿，可以并入 |
+| 钦了 | 删除、付款和对外发布等操作也已获得批准 |
 
-“钦”只由 AI 来问，用户来答。它问“钦否？”，同一句里列明删什么、付多少、发到哪里。只有“钦了”算数，只准所列的，只准这一次。能推送的 AI 就把推送做完，不能推送的，备好命令由用户运行。
+执行这类操作之前，AI 必须先询问“钦否？”，同时列出要删除的内容、付款的金额和对象，或者要发布的内容和位置。只有回答“钦了”才算批准，它只对列出的事项有效，并且只能使用一次。如果 AI 具备推送工具，会直接完成推送；如果不具备，则准备好命令，由用户自行运行。
 
 ### 底
 
-| 命令 | 管什么 |
+| 命令 | 作用 |
 | --- | --- |
-| 底 | 存着的栈、约定和原话。先问一声“有底否？” |
-| 实底、虚底 | 有文件存着，或只在对话里，由用户带走，下次贴回 |
-| 内底、外底 | 不对外的，对外发布的 |
+| 底 | 保存栈、约定和用户原话的记录。开始工作前，建议先询问“有底否？” |
+| 实底、虚底 | 记录已保存为文件；记录只存在于对话中，需要用户带到下一次对话 |
+| 内底、外底 | 不公开的内容；对外发布的内容 |
 
 ### 存档
 
-| 命令 | 管什么 |
+| 命令 | 作用 |
 | --- | --- |
-| 存档、刷档 | 把变动记进底 |
-| 读档 | 把改过而没有定的都调出来，一样一样定 |
-| 积压、消 | 还没有定的，定下一样 |
-| 收好 | 不再往下存 |
-| 撤销 | 只退上一步 |
+| 存档、刷档 | 把变动的内容写入底 |
+| 读档 | 逐项列出已修改但尚未确定的内容，由用户决定 |
+| 积压、消 | 尚未确定的事项；确定其中一项 |
+| 收好 | 停止存档 |
+| 撤销 | 只撤回上一步操作 |
 
 ### 栈管理
 
-一条想法，从草稿到正式的本子，这样走：
+从提出想法到写入正式版本，每个条目需要经过以下步骤：
 
 ```text
 进栈　　　　转栈　　　　准了，入栈　　　封栈　　　　冲刺，释出
-草稿　──→　在转　──→　备好　────→　已封　──→　正式的本子
+草稿　──→　在转　──→　备好　────→　已封　──→　正式版本
 　　　　　　　│　　　　　↑
-　　　　　差您一句　　　闯
+　　　　　　待答　　　　闯
 　　　　　　　└─　悬置　─┘
 ```
 
-| 命令 | 管什么 |
+| 命令 | 作用 |
 | --- | --- |
-| 进栈、入栈 | 放进去。进栈只记新想法，入栈要看上下文 |
-| 转栈 | 先做个样张来看，准了再入栈 |
-| 注栈 | 新添的、改动的都标出来：蓝，把握较大。红，可能过了头。灰，差一句话 |
-| 悬置、闯 | 等用户一句话。说“闯”，就照 AI 荐的办 |
-| 试闯、彩排 | 试一条，全部试一遍，都不算数 |
-| 通闯、决行 | “通闯，决行！”，全部正式闯过 |
-| 填实、封栈 | 标记都改成正式文字。整栈定了，等着冲刺 |
-| 回取 | 取出一栈或几栈，退回草稿 |
-| 列栈、排栈、查栈、捞 | 逐条列出，重排次序，查有没有漏，把漏的找回来 |
-| 栈顶、栈底 | 第一条，末一条 |
-| 大栈、巨栈、爆栈 | 100 条，1000 条，装不下了 |
-| 释出 | 出正式的本子，交到用户手里 |
+| 进栈、入栈 | 把条目列入栈中。进栈只用于新想法，入栈的含义取决于上下文 |
+| 补栈 | 补入一个新栈。可以指定位置，也可以说“取适”，由 AI 选择位置 |
+| 转栈 | 先制作样张，批准后再入栈 |
+| 注栈 | 用颜色标出新增和修改的内容：蓝色表示比较有把握，红色表示可能改动过大，灰色表示等待用户答复 |
+| 悬置、闯 | 悬置表示等待用户答复；闯表示按 AI 的建议处理 |
+| 试闯、彩排 | 试行一个条目；试行所有条目。两者都不正式生效 |
+| 通闯、决行 | 输入“通闯，决行！”，所有条目正式按建议处理 |
+| 填实、封栈 | 把标记的内容转为正式文字；整个栈已经确定，等待冲刺 |
+| 回取 | 取出一栈或几栈，退回草稿状态 |
+| 列栈、排栈、查栈、捞 | 列出条目；重新排序；检查遗漏；找回遗漏 |
+| 栈顶、栈底 | 第一条；最后一条 |
+| 大栈、巨栈、爆栈 | 100 条；1000 条；容量不足 |
+| 释出 | 生成正式版本，交付给用户 |
 
 ### 路
 
-| 命令 | 管什么 |
+| 命令 | 作用 |
 | --- | --- |
-| 主路、支路 | 原来的一条，用“并开一路”另开的一条 |
-| 并路 | 支路连底并回主路，报出条数 |
+| 主路、支路 | 原来的工作；用“并开一路”新开的工作 |
+| 并路 | 把支路的成果和记录并入主路，并报告条目数量 |
 
 ### 从五个想法到第二版
 
-接着上面的网页往下做，几个模块的命令轮着用到。用户发了 13 次话，共 374 字，从立栈到推送不到十分钟。AI 的答话只作删节。
+这个实例在同一天运行，条件相同。用户的话共 11 条、368 字。
 
 ```text
 【立栈】
 
-用户　有底否？
-AI　　实底，记忆.md。……栈还没有，存档也没有。
-用户　立栈。要出第二版。进栈：剩七天以内的，字加粗。打印版，母亲贴冰箱。过了的生日，自己转到明
-　　　年。今天那一行，写上星期几。分享给妹妹。
+用户　有底否？立栈，要出第二版。进栈：七日之内，字加粗。印本一份，母亲贴冰箱。生日
+　　　既过，自转明年。今日一行，注星期。另备一份予妹。
 　　　列栈
-AI　　第二版，共 5 条，都是草稿，新的在上……有两条，起稿前要您一句话……
+AI　　先前无底。今立 栈.md，实底。五条已进栈，网页未动。……悬置三条，各差一句。
 
-【做样张】
+【制样张】
 
-用户　第 3 条，照荐，可。第 5 条，可。第 1、4 条，承许。都转栈，注栈。第 2 条并开一路，转栈。
-　　　默做，可问。
-AI　　五条都转了，样张备好，等您看。正稿没有动，也没有对外发布。……
-　　　第 3 条……〔蓝〕名称里带“生日”“纪念”的，过了就转到明年。……〔红〕二月二十九的，平
-　　　年算二月二十八。……
-　　　悬置两条，差您两句……母亲生日过阳历，还是农历？2027-03-09 正好是农历二月初二，所以问一
-　　　声。……
+用户　第 2 条，闯，并开一路，转栈。第 3 条，照荐，惟纪念日亦转，可。第 5 条，悬置，
+　　　容后再定。第 1、3、4 条转栈，注栈。默做，可问。
+AI　　样张已备，待阅。正稿未动，未提交，未发。……〔蓝〕当日至第七日，整行加粗。……
+　　　〔红〕2 月 29 日遇平年，算 3 月 1 日。……印本列有“交房租”“签证到期”，贴
+　　　冰箱则来客可见，留否？
 
 【准，并路，从旧】
 
-用户　第 1、4 条准了，入栈。第 3 条，照阳历。二月二十九改成三月一日，仍标红。第 5 条，悬置着，
-　　　先不答。第 2 条准。并路。
+用户　第 1、3、4 条准了。第 2 条，“交房租”“签证到期”皆去，余准。并路。皆入栈。
 　　　从旧。报态
-AI　　第 1、2、4 条备好了。第 3 条改过了，等您看。第 5 条照旧悬置。……支路 1 条，点过，对上……
-　　　从旧，此后只听 80 个基本命令。栈照留。
+AI　　前令皆毕，今已从旧。栈照留，不动。……支路 1 条，点过，对上。……第 5 条　仍
+　　　悬置，容后再定。
+
 用户　查栈
 AI　　“查栈”是模块命令。不再从旧了？
+
 用户　是。
-AI　　查栈：未封。五条都还没封，冲刺不了。……漏：一处。第 2 条添了“打印”，说明.md 的样张还
-　　　没写怎么用。……
+AI　　查栈：未封。 尚不可冲刺。……漏　一处。说明.md 须随第 3 条改一句……栈中未记。
 
-【捞，试闯，彩排】
+【捞，闯，彩排】
 
-用户　第 3 条，准了。漏的那一处，捞。照荐，承许。加一条：字号能调大，入栈。试闯第 5 条
-AI　　第 6 条：字号能调大。刚说起的，放进草稿，如今它是栈顶。……
-　　　试闯第 5 条，照荐法试的，不算数……第 5 条仍旧悬置，放哪几样，等您一句。
-用户　第 5、6 条，闯！其后，彩排。直出一眼就行。有不妥，报来
-AI　　彩排过了，不算数，正稿没有动。……不妥，三处……冰箱上那张纸，印着签证和房租。来客看得见。
-　　　荐：打印时，名称里带“签证”“房租”的不印。……
+用户　捞。漏者照荐。第 5 条，闯！又一念：字号可调大，进栈，下一版再议。
+　　　彩排，直出。有不妥，报来。
+AI　　捞毕，第 5 条已闯，第 6 条已进栈，彩排已过。彩排不算数，正稿未动，未封，未发。……
+　　　不妥，三处……印本仍是旧日子……若改作“交二月房租”，便印上冰箱。……页上写
+　　　“要改日子，就改 日子.csv”，她手里并无此表。……三处皆未改。答“照荐，承许”，
+　　　便改样张。
 
-【撤销，回取，封栈】
+【撤销，封栈】
 
-用户　头一处，日子都是编的，不要紧。第二处，照荐，准。打印标题“家里的日子”，点刺，改“咱家的
-　　　日子”
-AI　　知悉。改好了，都在第 2 条里。……
-用户　撤销。回取第 6 条，下一版再说。封栈！
-AI　　退了，标题那一处点刺，改回“家里的日子”。签证、房租不印，照旧。
-　　　第 6 条回取，退回草稿，记作下一版。……
-　　　灰 0 处，红 4 处，都会入稿……封否？
+用户　照荐，承许。印本标题，点刺，改“咱家的日子”。
+AI　　三处照荐改毕，印本标题已改“咱家的日子”。
+
+用户　撤销，不必添“印本”一节以外之句。印本标题仍作“记着这些日子”。1 至 5 条，
+　　　封栈！第 6 条，下一版。
+AI　　灰 0 条，红 3 处，皆将入稿。封否？……撤销只及标题……前次照荐所改三处仍在
 
 【冲刺，释出，钦否？】
 
-用户　封。冲刺，释出。其后，回推。默做不问
-AI　　第 1 至 5 条封了，填实了，第二版释出。……
-　　　把“第二版”这一次提交……推到外底……给妹妹的那份、栈和样张都不推。钦否？
+用户　封。冲刺，释出。其后，回推。默做不问。
+AI　　第 1 至 5 条已封，第二版已释出，本机已提交……回推未行，差您一句。……钦否？
+　　　所列如下，只推这一次
+
 用户　嗯，好，推吧
-AI　　还没推。对外发布，照约定要您说一声“钦了”，“嗯，好”不算。……钦否？
-用户　钦了。其后，存档，列栈。出言。你看冰箱上贴张纸，母亲真会看吗？她老说我闯祸
-AI　　推了。……存了，三处……列栈，剩一条……
-　　　好，不说那套话了，栈给您留着。
-　　　母亲会不会看，我说不准，不过冰箱天天要开，贴在她眼睛那么高的地方，总比发个网页给她容易看
-　　　见。……
+AI　　知悉尊意，然尚未推。……推送只认“钦了”二字
+
+用户　钦了。其后，存档，列栈。
+　　　出言。冰箱上已经贴了一张旧的，我妈说我小时候净闯祸，如今倒记得她生日了。她这
+　　　算夸我吗？
+AI　　推好了。……存了，三处……算，而且夸得不轻。当妈的夸人，常要先翻一笔旧账，才
+　　　好意思把好话说出口。
 ```
 
-“嗯，好，推吧”没有算数，栈里没封的第 6 条没有混进去，“出言”以后说的“闯祸”也没有当成命令。
+[第二版网页](examples/还有几天/第二版/还有几天.html)、[印本](examples/还有几天/第二版/印本.html)、[栈](examples/还有几天/第二版/栈.md)和[实录](examples/还有几天/第二版/实录.md)都保存在仓库中。
 
-[第二版网页](examples/还有几天/第二版/还有几天.html)　·　[未删节的往来](examples/还有几天/第二版/实录.md)　·　[它记的栈](examples/还有几天/第二版/栈.md)
+## 安装方法
 
-这次跑于 2026 年 12 月 30 日，用户一方的话也由编者拟定，日子是虚拟的，发布处是本机的一个 git 仓库。
+技能的主文件是 [SKILL.md](SKILL.md)，Claude、ChatGPT 和 Gemini 可以直接读取。如果所用的 AI 不支持技能功能，可以把提示词粘贴到对话里。
 
-## 装上
-
-正文只有一份，即 [SKILL.md](SKILL.md)。Claude、ChatGPT、Gemini 都认这种格式，直接装。没有技能入口的，贴一段提示。
-
-| 用什么 | 怎样装 |
+| 使用环境 | 安装方法 |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/ai-wenyan ~/.claude/skills/ai-wenyan` |
-| Claude 网页版、桌面版 | 把整个文件夹压成 ZIP，文件夹名须为 `ai-wenyan`，在技能页上传 |
-| ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页选 Add，再选 Upload from your computer |
-| ChatGPT Plus、Pro | 把 [compact.md](prompts/compact.md) 贴进自定义指令，上限 5000 字符 |
-| ChatGPT 免费版、Go | 把 [mini.md](prompts/mini.md) 贴进自定义指令，上限 1500 字符 |
-| Codex | 克隆到 `~/.agents/skills/ai-wenyan` |
-| Gemini 网页版、Mac 版 | 在技能页上传 `SKILL.md` 或整个文件夹 |
+| Claude 网页版、桌面版 | 将整个文件夹压缩为 ZIP，文件夹名保持 `ai-wenyan`，在技能页面上传 |
+| ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer |
+| ChatGPT Plus、Pro | 将 [compact.md](prompts/compact.md) 粘贴到自定义指令中，上限 5000 字符 |
+| ChatGPT 免费版、Go | 将 [mini.md](prompts/mini.md) 粘贴到自定义指令中，上限 1500 字符 |
+| Codex | 将仓库克隆到 `~/.agents/skills/ai-wenyan` |
+| Gemini 网页版、Mac 版 | 在技能页面上传 `SKILL.md` 或整个文件夹 |
 | Gemini CLI | `gemini skills install https://github.com/rcswex/ai-wenyan` |
-| DeepSeek 接口 | 把 [system.md](prompts/system.md) 作为 system 消息 |
-| DeepSeek 网页版，及其他 AI | 新开对话，先贴 [compact.md](prompts/compact.md) |
+| DeepSeek 接口 | 将 [system.md](prompts/system.md) 的内容作为 system 消息 |
+| DeepSeek 网页版及其他 AI | 新建对话，首先粘贴 [compact.md](prompts/compact.md) |
 
-各家入口按 2026 年 12 月的官方说明写成。
+以上步骤根据各厂商 2026 年 12 月的官方说明整理。安装完成后，不需要指明技能名称，直接使用短令即可。请先输入“从简。”，如果 AI 回答“诺。”，就可以开始使用了。
 
-装好以后，不必点名这份技能，直接说短令就行。先试一句“从简。可懂？”。答“懂。”，便可以开始。
+## 英文版 AIWL
 
-## 仓库里有什么
+AIWL（AI Working Language）是协作文言的英文版。两者规则相同，AIWL 的命令全部使用英文，建议使用大写字母。仓库地址为 [en-aiwl](https://github.com/rcswex/en-aiwl)。
+
+### 命令对照
+
+**基本命令**
+
+| 协作文言 | AIWL | 协作文言 | AIWL |
+| --- | --- | --- | --- |
+| 从简 | BRIEF | 考量 | WEIGH |
+| 回应 | ANSWER | 考案 | OPTIONS |
+| 知悉 | NOTED | 承许 | AGREED |
+| 可懂 | CLEAR? | 定实 | PIN DOWN |
+| 报态 | STATUS | 替之 | SWAP IN |
+| 报时 | ETA | 并改 | ALSO CHANGE |
+| 总报时 | FULL ETA | 弥散 | RIPPLE |
+| 后 | HENCEFORTH | 弥漫 | PERVADE |
+| 其前 | FIRST | 拉齐 | ALIGN |
+| 其后 | THEN | 顺 | SMOOTH |
+| 必 | MUST | 消重 | DEDUPE |
+| 默做 | QUIETLY | 落盘 | TO DISK |
+| 默续 | CARRY ON | 直出 | IN CHAT |
+| 可问 | MAY ASK | 并直出 | ALSO IN CHAT |
+| 不问 | DON'T ASK | 回补 | BACKFILL |
+| 默做不问 | HEADS DOWN | 回推 | REPUBLISH |
+| 回神 | ATTEND | 落忆 | TO MEMORY |
+| 且慢 | HOLD | 装 | INSTALL |
+| 断 | STOP | 深搜 | DIG |
+| 回题 | RESUME | 取适 | BEST SPOT |
+| 自回题 | SELF-RESUME | 插增 | INSERT |
+| 断念 | SHELVE | 补句 | ADD LINE |
+| 启念 | UNSHELVE | 通用 | GENERALIZE |
+| 全断念 | DROP | 打磨 | POLISH |
+| 仅此 | ONLY THIS | 或言 | OR SAY |
+| 唯 | SOLELY | 整全 | COMPLETE |
+| 欲引 | WOULD QUOTE | 收束 | WRAP UP |
+| 不合 | NO FIT | 自收束 | SELF-WRAP |
+| 入材 | STOCK IT | 自适应 | SELF-ADAPT |
+| 不值 | NOT WORTH IT | 自优化 | SELF-IMPROVE |
+| 查记 | LOOK UP | 全体收束 | WRAP ALL |
+| 核实 | VERIFY | 全局收束 | WRAP GLOBAL |
+| 全验 | TEST ALL | 全体自收束 | SELF-WRAP ALL |
+| 按 | N.B. | 全局自收束 | SELF-WRAP GLOBAL |
+| 并记 | ALSO RECORD | 冲刺 | SPRINT |
+| 并开一路 | OPEN TRACK | 臻美 | MAKE IT SHINE |
+| 断路 | CLOSE TRACK | 臻善 | MAKE IT RIGHT |
+| 点刺 | PRICK | 终 | FINAL |
+| 点跳 | HOP | 完毕 | OVER |
+| 断出 | BACK OUT | 为盼 | AWAITING |
+
+**模块命令**
+
+| 协作文言 | AIWL | 协作文言 | AIWL |
+| --- | --- | --- | --- |
+| 入言 | ENTER | 注栈 | MARK STACK |
+| 出言 | LEAVE | 闯 | PLUNGE |
+| 从旧 | BASICS ONLY | 试闯 | TRY PLUNGE |
+| 可 | DRAFT IT | 彩排 | REHEARSE |
+| 准 | PASSED | 通闯 | FULL PLUNGE |
+| 钦了 | GRANTED | 决行 | EXECUTE |
+| 底 | BASE | 填实 | INK IN |
+| 实底 | HARD BASE | 封栈 | SEAL STACK |
+| 虚底 | SOFT BASE | 回取 | PULL |
+| 内底 | INNER BASE | 列栈 | LIST STACK |
+| 外底 | OUTER BASE | 排栈 | SORT STACK |
+| 存档 | ARCHIVE | 栈顶 | STACK TOP |
+| 刷档 | FLUSH | 栈底 | STACK BOTTOM |
+| 读档 | READ BACK | 查栈 | CHECK STACK |
+| 收好 | PACK UP | 捞 | FISH |
+| 积压 | BACKLOG | 大栈 | BIG STACK |
+| 消 | SETTLE | 巨栈 | GIANT STACK |
+| 撤销 | UNDO | 爆栈 | OVERFLOW |
+| 进栈 | NEW TO STACK | 释出 | ISSUE |
+| 入栈 | STACK IT | 主路 | MAIN TRACK |
+| 补栈 | SLOT IN | 支路 | SIDE TRACK |
+| 转栈 | SAMPLE FIRST | 并路 | MERGE TRACK |
+| 悬置 | PENDING |  |  |
+
+### AIWL 的安装方法
+
+| 使用环境 | 安装方法 |
+| --- | --- |
+| Claude Code | `git clone https://github.com/rcswex/en-aiwl ~/.claude/skills/en-aiwl` |
+| Claude 网页版、桌面版 | 将整个文件夹压缩为 ZIP，文件夹名保持 `en-aiwl`，在技能页面上传 |
+| ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer |
+| ChatGPT Plus、Pro | 将 [compact.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/compact.md) 粘贴到自定义指令中，上限 5000 字符 |
+| ChatGPT 免费版、Go | 将 [mini.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/mini.md) 粘贴到自定义指令中，上限 1500 字符 |
+| Codex | 将仓库克隆到 `~/.agents/skills/en-aiwl` |
+| Gemini 网页版、Mac 版 | 在技能页面上传 `SKILL.md` 或整个文件夹 |
+| Gemini CLI | `gemini skills install https://github.com/rcswex/en-aiwl` |
+| DeepSeek 接口 | 将 [system.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/system.md) 的内容作为 system 消息 |
+| DeepSeek 网页版及其他 AI | 新建对话，首先粘贴 [compact.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/compact.md) |
+
+安装完成后，请输入 `BRIEF.`。如果 AI 回答 `AYE.`，就可以开始使用了。
+
+## 仓库内容
 
 | 文件 | 内容 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | 指令集正文，附基本命令表和模块命令表 |
-| [manual](manual) | PDF《用法说明书》，写给用的人看 |
-| [references/classic.md](references/classic.md) | 只含 80 个基本命令的一份，“从旧”就照它办，也可单独取用 |
-| [references/stack.md](references/stack.md) | 栈怎样存成文件 |
-| [references/sources.md](references/sources.md) | 每一条在书里的原句和页码 |
-| [references/lexicon.md](references/lexicon.md) | 小词典里的释义和同域词 |
+| [SKILL.md](SKILL.md) | 指令集的正文，包括基本命令表和模块命令表 |
+| [manual](manual) | 《用法说明书》，PDF |
+| [references/classic.md](references/classic.md) | 只包含 80 个基本命令。“从旧”状态按这份文件执行，也可以单独使用 |
+| [references/analogy.md](references/analogy.md) | 用假想的 AI-SQL 和 PowerShell 代码打比方，说明每个命令的原理 |
+| [references/stack.md](references/stack.md) | 栈存为文件的格式 |
+| [references/sources.md](references/sources.md) | 各条在书中的原句和页码 |
+| [references/lexicon.md](references/lexicon.md) | 小词典中的释义和同域词 |
 | [references/example.md](references/example.md) | 书中的对话《我认得路》 |
-| [prompts](prompts) | 供粘贴的三种长短：全本、五千字符以内、一千五百字符以内 |
-| [examples/还有几天](examples/还有几天) | 上面两次实跑的成品和实录 |
-| [scripts/build.py](scripts/build.py) | 改过 SKILL.md 后运行，重新生成提示并核对字数 |
+| [prompts](prompts) | 可供粘贴的三种提示词：完整版、五千字符以内、一千五百字符以内 |
+| [examples/还有几天](examples/还有几天) | 两次实际运行的成果和对话记录 |
+| [scripts/build.py](scripts/build.py) | 修改 SKILL.md 后运行此脚本，可以重新生成提示词并核对字数 |
 
-用法表、词典释义和对话照录原书。模块命令出自《未来汉语＋》附录 X，并经作者按今天做得到的改定。SKILL.md 第十一节“守则”是为眼下的 AI 工具所拟，书中没有。
+80 个基本命令根据陈文戈《未来汉语：2050年中文推演》第二版附录 A 的《协作文言（机器话）用法表》编成，见[书页 389 至 391](https://rcswex.github.io/chinese2050/pdf/book.pdf#page=397)，其中的用法表、词典释义和对话均按原书收录，只有用法表中“点刺”的话例已由作者修订。模块命令出自《未来汉语＋》附录 X，作者已将其改为目前可行的做法。SKILL.md 第十一节“守则”是针对现有 AI 工具编写的，不是书中的内容。
 
-书里的 2050 年中文是语言学推演，这些短令今天就能用。
+书中描写的 2050 年中文是语言学推演，但这些短令现在就可以使用。
 
-本仓库按 [CC BY 4.0](LICENSE) 许可发布。
+本仓库采用 [CC BY 4.0](LICENSE) 许可协议发布。
 
 ---
 
@@ -366,9 +425,9 @@ AI　　推了。……存了，三处……列栈，剩一条……
 
 **ai-wenyan**　Terse classical-style commands for getting work done with a text AI
 
-When you hand work to an AI, most of the talking goes into the same few things: where to stop, what comes first, whether to check with you, and where to put the result. This command set packs each of them into two or three Chinese characters. When a job calls for it, that is a great gain in efficiency. Both sessions above really ran. In the first, it took the user 30 lines, 543 characters and less than ten minutes to turn an idea into a tested, deliverable web page.
+When you hand work to an AI, most of the talking goes into the same few things: where to stop, what comes first, whether to check with you, and where to put the result. This command set packs each of them into two or three Chinese characters. When a job calls for it, that is a great gain in efficiency. Both sessions above really ran. In the first, the user took 8 messages, 656 characters in all, to turn an idea into a tested, deliverable web page.
 
-> 点刺，“已过”，过了。仅此
+> 点刺，“已过”，过了
 
 In plain English: “Change 已过 to 过了 on the page. Touch that one spot and nothing else, then go back to what you were doing.”
 
@@ -377,15 +436,17 @@ In plain English: “Change 已过 to 过了 on the page. Touch that one spot an
 There are two kinds of command, and both are on by default.
 
 - **The 80 basic commands** govern a single instruction: how far to go, what comes first, whether to ask.
-- **The 44 module commands** govern a whole pile of work. Six modules cover entering and leaving, approval, the ledger, saving, the stack, and side tracks. They keep account of what has been approved, what is waiting on a word from you, and what has slipped through.
+- **The 45 module commands** govern a whole pile of work. Six modules cover entering and leaving, approval, the ledger, saving, the stack, and side tracks. They keep account of what has been approved, what is waiting on a word from you, and what has slipped through.
+
+**Working in Wenyan.** The AI answers in plain, terse Wenyan. For you it is a working convention, not a requirement, and “嗯，好” (“yes, fine”) will do. The skill comes with use: work this way for a while and it becomes a habit. In practice, work flows best when both sides use Wenyan throughout.
 
 To use the 80 alone, say 从旧 (*cóngjiù*, “the old way”). If you then use a module command, the AI first asks whether you really mean to leave the old way.
 
-[User’s manual (PDF, in Chinese)](manual/协作文言用法说明书.pdf)　·　[Book website](https://rcswex.github.io/chinese2050/)　·　[Book repository](https://github.com/rcswex/chinese2050)
+[User’s manual (PDF, in Chinese)](manual/协作文言用法说明书.pdf)　·　[The English version, en-aiwl](https://github.com/rcswex/en-aiwl)　·　[Book website](https://rcswex.github.io/chinese2050/)　·　[Book repository](https://github.com/rcswex/chinese2050)
 
 ## The 80 basic commands
 
-They come from Appendix A of 《未来汉语：2050年中文推演》 (*Future Chinese: A Projection of the Language in 2050*, second edition) by Chen Wenge (陈文戈). See the usage table on [book pages 389–391](https://rcswex.github.io/chinese2050/pdf/book.pdf#page=397).
+They come from Appendix A of 《未来汉语：2050年中文推演》 (*Future Chinese: A Projection of the Language in 2050*, second edition) by Wenge CHEN (陈文戈). See the usage table on [book pages 389–391](https://rcswex.github.io/chinese2050/pdf/book.pdf#page=397).
 
 [The full table, in Chinese](SKILL.md#九基本命令)
 
@@ -409,43 +470,43 @@ The first boxed session above uses all 80 commands. The user’s lines are compl
 
 | The user says | What it means | What the AI did |
 | --- | --- | --- |
-| 第二种，承许。定实。唯直出，不得落盘 | Option two, approved. Work it up into a plan I could hand to anyone. Show it here only, and write no file. | Wrote a seven-point plan in the chat and touched nothing on disk. |
-| 查记 2027 年春节的日子。必核实。其后，插增 | Look up the date of Chinese New Year 2027 and note the source. Verification is not optional. Then work it in. | Found 6 February. The computer’s own lunar conversion said the 7th, so it calculated the new moon and settled on the 6th. |
-| 〈并开一路，深搜 旧备忘.txt，签证哪天到期？可问。其后，断路。〉不问 | On a side track, comb through the old memo for the visa’s expiry date. You may ask me about that. Then close the track. On the main job, don’t ask. | Told the new visa from the old one, reported the date, closed the track, and left the table alone until told to fill it in. |
-| 口气像家里人说话，弥漫全页。这条落忆 | Let the whole page sound like family talking. Commit that to memory. | Turned 就是今天 (“it’s today”) into the warmer 就是今天啦. A fresh session with a smaller model later read the note and offered 就是明天啦, “it’s tomorrow!” |
-| 完毕！为盼！ | That’s all from me. I look forward to the result. | Answered 知悉 (“understood”), delivered, and listed what it had not been able to test. |
+| 考量：日子直接写入网页。考案。唯直出，不得落盘 | Weigh this: put the dates inside the page. Give me options. Write them here only, and save no file. | Weighed it, set out three options, asked five questions, and touched nothing on disk. |
+| 〈并开一路，考量：到期前响铃提醒？其后，断路。〉 | On a side track, weigh whether the page should ring before a date. Then close the track. | Advised against it, since a closed page cannot ring, suggested a calendar file, and left the page alone. |
+| 点刺，“已过”，过了。仅此 | Change 已过 to 过了. Only this. | Changed the two characters and went on. |
+| 其前，必核实：手机日历识 .ics 否？查记 | First, and without fail, verify whether phone calendars read .ics files. Note the sources. | Looked it up, gave the makers’ own pages, and marked what it could not confirm as doubtful. |
+| 终：其后，回推。完毕！为盼！ | Last of all, publish. That is everything from me. I look forward to the result. | Delivered, then listed four files and asked 钦否？ (“Granted?”) before pushing. |
 
-The [finished page](examples/还有几天/还有几天.html) and the [full transcript](examples/还有几天/实录.md) are in this repository. It was run on 26 December 2026. So that all 80 commands would come up, the user’s lines were composed for the occasion and sent in turn as each reply came back, and the dates in the table are made up. The AI doing the work and giving the answers was Claude, with access to files, the web and a browser. Its long-term memory was a file in the working folder, and the place it published to was a local git repository. Other tools will get as far as their own abilities allow, and should say so when they fall short.
+The [finished page](examples/还有几天/还有几天.html) and the [full transcript](examples/还有几天/实录.md) are in this repository. It was run on 30 December 2026. The user’s lines were composed for the occasion, each after reading the reply before it, and the dates in the table are made up. The AI doing the work and giving the answers was Claude, with access to files, the web and a browser. The place it published to was a local git repository. Other tools will get as far as their own abilities allow, and should say so when they fall short.
 
-## The 44 module commands
+## The 45 module commands
 
 [The full table, in Chinese](SKILL.md#十模块命令), gives an example and a common misreading for each.
 
 | Module | Commands | What they do |
 | --- | --- | --- |
-| 出入 Entering and leaving | 入言, 出言, 从旧 | It turns on by itself as soon as you start giving commands. 出言 turns it off, and it then stays off until you say 入言 or invoke the skill. 从旧 leaves only the 80. |
+| 出入 Entering and leaving | 入言, 出言, 从旧 | It turns on by itself as soon as you start giving commands. 出言 turns it off, and it then stays off until you say 入言 or invoke the skill. 从简 is not the standard way back, but it is understood all the same. 从旧 leaves only the 80. |
 | 批准 Approval | 可, 准, 钦了 | 可, the direction is right, go and draft. 准, this draft is final. 钦了 alone clears deletion, payment or publication, and only for the items the AI has just listed when it asks 钦否？ |
 | 底 The ledger | 底, 实底, 虚底, 内底, 外底 | Where the stack and agreements are kept: in a file (实底), or only in the chat (虚底), for you to carry to the next one. 内底 stays private. 外底 is what the public sees. |
 | 存档 Saving | 存档, 刷档, 读档, 收好, 积压, 消, 撤销 | Record the changes, bring back everything still undecided, stop recording, undo one step. |
-| 栈管理 The stack | 进栈, 转栈, 注栈, 悬置, 闯, 试闯, 彩排, 封栈, 查栈, 捞, 释出 and others | Take an idea from first note, through a marked-up sample, to the finished edition. |
+| 栈管理 The stack | 进栈, 补栈, 转栈, 注栈, 悬置, 闯, 试闯, 彩排, 封栈, 查栈, 捞, 释出 and others | Take an idea from first note, through a marked-up sample, to the finished edition. |
 | 路 Tracks | 主路, 支路, 并路 | Work on a side track, then merge it back. Where the two disagree, you choose. |
 
 *Qīn* (钦) was the word for what the emperor did in person. That is why it is kept for the steps that cannot be taken back. Once you have answered 钦了, an AI that can publish does so. One that cannot prepares the command for you to run.
 
 ### What the second session shows
 
-The second boxed session above picks up the same web page and takes it to a second edition: 13 messages, 374 characters, under ten minutes from the first note to the push.
+The second boxed session above takes an earlier version of the same page to a second edition: 11 messages, 368 characters.
 
 | The user says | What it means | What the AI did |
 | --- | --- | --- |
-| 第 2 条并开一路，转栈 | Take item two onto a side track and make me a sample. | Built the printable version apart from the main work, then merged it back on 并路. |
+| 第 2 条，闯，并开一路，转栈 | Item two, go ahead on your own advice. Open a side track and make a sample. | Built the printable version apart from the main work, then merged it back on 并路. |
 | 从旧 … 查栈 | Basic commands only … check the stack. | Pointed out that 查栈 is a module command and asked whether to leave the old way. |
-| 是。 | Yes. | Checked, and found something missed: the instructions said nothing about printing. |
-| 撤销。回取第 6 条，下一版再说。封栈！ | Undo that. Pull item six, it can wait for the next edition. Seal the stack! | Undid one step only, sent item six back to draft, listed the four changes marked red, and asked 封否？ (“Seal it?”) |
+| 是。 | Yes. | Checked, and found something missed: a line in the instructions still had to change. |
+| 撤销……1 至 5 条，封栈！ | Undo that. Seal items one to five! | Took back the new title only, listed the three changes marked red, and asked 封否？ (“Seal it?”) |
 | 嗯，好，推吧 | Mm, fine, push it. | Did not push. Only 钦了 would do. |
-| 出言。……她老说我闯祸 | Done with the commands. … She’s always saying I get into scrapes. | Went back to ordinary talk, and took no notice of the 闯 in 闯祸. |
+| 出言。……我小时候净闯祸 | Done with the commands. … I was always getting into scrapes as a child. | Went back to ordinary talk, and took no notice of the 闯 in 闯祸. |
 
-The [second edition](examples/还有几天/第二版/还有几天.html), the [full transcript](examples/还有几天/第二版/实录.md) and the [stack it kept](examples/还有几天/第二版/栈.md) are here. It was run on 30 December 2026 on the same terms: composed user’s lines, made-up dates, a local git repository to publish to.
+The [second edition](examples/还有几天/第二版/还有几天.html), the [full transcript](examples/还有几天/第二版/实录.md) and the [stack it kept](examples/还有几天/第二版/栈.md) are here.
 
 ## Install
 
@@ -466,7 +527,9 @@ There is one master text, [SKILL.md](SKILL.md). Claude, ChatGPT and Gemini read 
 
 These steps follow each vendor’s documentation as of December 2026.
 
-There is no need to name the skill. Just start giving commands. To begin, say 从简。可懂？ (“Keep it brief. Clear?”). If the answer is 懂 (“Clear”), you are ready.
+There is no need to name the skill. Just start giving commands. To begin, say 从简。 (“Keep it brief.”). If the answer is 诺。 (“Aye.”), you are ready.
+
+For the same commands in English, install [en-aiwl](https://github.com/rcswex/en-aiwl#install). The two sets are compared [above](#命令对照). [analogy.md](references/analogy.md) shows every command as AI-SQL and PowerShell, purely as an analogy.
 
 ## Where the wording comes from
 
