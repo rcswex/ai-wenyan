@@ -1,6 +1,8 @@
 ---
 name: ai-wenyan
 description: "协作文言（机器话）指令集。用户一开始用文言短令交代任务，就自动调用，不必等用户说“入言”，也不必点名这份技能。短令如“从简”“考案”“直出”“收束”“插增”“默做”“报时”“落盘”“仅此”“为盼”，或“进栈”“列栈”“封栈”“闯”“存档”“并路”，常几个连用，如“插增。其前，核实”。用户说“入言”“从旧”“用机器话”时也调用。平常说话、引文、文件里碰巧有这些字，不调用。用户说过“出言”以后，要等“入言”“从简”或点名才再调用。Collaborative Wenyan, a compact Chinese command language for working with text AI. Load it automatically, without being asked, as soon as the user starts giving terse classical-style commands such as 从简, 收束, 插增, 默做, 报时, 落盘, 仅此, 为盼, 进栈, 列栈 or 封栈, or asks for 协作文言, 机器话, 入言 or 从旧. Not for ordinary Chinese that merely contains these words, or for quoted text."
+metadata:
+  version: "1.0"
 ---
 
 # 协作文言（机器话）

@@ -17,7 +17,7 @@
 
 **用文言工作。** 入言以后，AI 也用简短的文言回答。对用户来说，使用文言是一种工作规范，而不是强制要求，说“嗯，好”也没有关系。这种能力是在使用中逐渐学会的，用得久了，自然会习惯在入言时都用文言。就实际效果而言，双方都用文言时，协作最为流畅。引号“”中的内容默认不受文体限制。
 
-[用法说明书（PDF）](manual/协作文言用法说明书.pdf)　·　[英文版 en-aiwl](https://github.com/rcswex/en-aiwl)　·　[《未来汉语》网站](https://rcswex.github.io/chinese2050/)　·　[《未来汉语》仓库](https://github.com/rcswex/chinese2050)
+**[下载 v1.0](https://github.com/rcswex/ai-wenyan/releases/tag/v1.0)**　·　[用法说明书（PDF）](manual/协作文言用法说明书.pdf)　·　[英文版 en-aiwl](https://github.com/rcswex/en-aiwl)　·　[《未来汉语》网站](https://rcswex.github.io/chinese2050/)　·　[《未来汉语》仓库](https://github.com/rcswex/chinese2050)
 
 ## 基本命令，80 个
 
@@ -289,8 +289,8 @@ AI　　推好了。……存了，三处……算，而且夸得不轻。当妈
 | 使用环境 | 安装方法 |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/ai-wenyan ~/.claude/skills/ai-wenyan` |
-| Claude 网页版、桌面版 | 将整个文件夹压缩为 ZIP，文件夹名保持 `ai-wenyan`，在技能页面上传 |
-| ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer |
+| Claude 网页版、桌面版 | 下载 [ai-wenyan-v1.0.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.0/ai-wenyan-v1.0.zip)，不必解压，在技能页面上传 |
+| ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer，上传同一个 zip |
 | ChatGPT Plus、Pro | 将 [compact.md](prompts/compact.md) 粘贴到自定义指令中，上限 5000 字符 |
 | ChatGPT 免费版、Go | 将 [mini.md](prompts/mini.md) 粘贴到自定义指令中，上限 1500 字符 |
 | Codex | 将仓库克隆到 `~/.agents/skills/ai-wenyan` |
@@ -385,8 +385,8 @@ AIWL（AI Working Language）是协作文言的英文版。两者规则相同，
 | 使用环境 | 安装方法 |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/en-aiwl ~/.claude/skills/en-aiwl` |
-| Claude 网页版、桌面版 | 将整个文件夹压缩为 ZIP，文件夹名保持 `en-aiwl`，在技能页面上传 |
-| ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer |
+| Claude 网页版、桌面版 | 下载 [en-aiwl-v1.0.zip](https://github.com/rcswex/en-aiwl/releases/download/v1.0/en-aiwl-v1.0.zip)，不必解压，在技能页面上传 |
+| ChatGPT 商业版、企业版、医疗版、教育版 | 在技能页面选择 Add，再选择 Upload from your computer，上传同一个 zip |
 | ChatGPT Plus、Pro | 将 [compact.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/compact.md) 粘贴到自定义指令中，上限 5000 字符 |
 | ChatGPT 免费版、Go | 将 [mini.md](https://github.com/rcswex/en-aiwl/blob/main/prompts/mini.md) 粘贴到自定义指令中，上限 1500 字符 |
 | Codex | 将仓库克隆到 `~/.agents/skills/en-aiwl` |
@@ -442,7 +442,7 @@ There are two kinds of command, and both are on by default.
 
 To use the 80 alone, say 从旧 (*cóngjiù*, “the old way”). If you then use a module command, the AI first asks whether you really mean to leave the old way.
 
-[User’s manual (PDF, in Chinese)](manual/协作文言用法说明书.pdf)　·　[The English version, en-aiwl](https://github.com/rcswex/en-aiwl)　·　[Book website](https://rcswex.github.io/chinese2050/)　·　[Book repository](https://github.com/rcswex/chinese2050)
+**[Download v1.0](https://github.com/rcswex/ai-wenyan/releases/tag/v1.0)**　·　[User’s manual (PDF, in Chinese)](manual/协作文言用法说明书.pdf)　·　[The English version, en-aiwl](https://github.com/rcswex/en-aiwl)　·　[Book website](https://rcswex.github.io/chinese2050/)　·　[Book repository](https://github.com/rcswex/chinese2050)
 
 ## The 80 basic commands
 
@@ -515,8 +515,8 @@ There is one master text, [SKILL.md](SKILL.md). Claude, ChatGPT and Gemini read 
 | Where | How |
 | --- | --- |
 | Claude Code | `git clone https://github.com/rcswex/ai-wenyan ~/.claude/skills/ai-wenyan` |
-| Claude on the web or desktop | Zip the whole folder, keeping the folder name `ai-wenyan`, and upload it on the skills page |
-| ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer |
+| Claude on the web or desktop | Download [ai-wenyan-v1.0.zip](https://github.com/rcswex/ai-wenyan/releases/download/v1.0/ai-wenyan-v1.0.zip) and upload it on the skills page, without unpacking it |
+| ChatGPT Business, Enterprise, Healthcare, Edu | On the skills page choose Add, then Upload from your computer, and pick the same zip |
 | ChatGPT Plus, Pro | Paste [compact.md](prompts/compact.md) into custom instructions (limit 5,000 characters) |
 | ChatGPT Free, Go | Paste [mini.md](prompts/mini.md) into custom instructions (limit 1,500 characters) |
 | Codex | Clone into `~/.agents/skills/ai-wenyan` |
