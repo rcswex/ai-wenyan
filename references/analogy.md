@@ -37,6 +37,8 @@ CREATE TABLE stack (id, item, state, ask, advice,
   mark, urgent, ord, changed);
 -- 存档
 CREATE TABLE log (id, note, settled);
+-- 底
+CREATE TABLE base (path, kind, stack_id, version);
 ```
 
 ## 二、完整示例
@@ -143,7 +145,7 @@ $result | Select-Object Summary
 | 完毕 | `PASS TURN TO ai` | `return # 轮到对方` |
 | 为盼 | `PASS TURN TO ai EXPECT '知悉。' THEN DELIVER` | `'知悉。'; $job \| Wait-Job \| Receive-Job` |
 
-## 四、模块命令，55 个
+## 四、模块命令，58 个
 
 | 用语 | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -153,11 +155,14 @@ $result | Select-Object Summary
 | 可 | `APPROVE stack 3 FOR DRAFT` | `New-Item draft/3.md` |
 | 准 | `APPROVE stack 3 FOR MERGE` | `git merge draft-3` |
 | 钦了 | `GRANT PUBLISH ON doc TO ai ONCE` | `if ((Read-Host "$list 钦否？") -eq '钦了') { git push origin main }` |
-| 底 | `REPORT kind FROM base -- 实底、虚底或无底` | `Test-Path 栈.md` |
-| 实底 | `SAVE stack TO FILE '栈.md'` | `$stack \| Set-Content 栈.md` |
-| 虚底 | `SAY stack -- 对话结束即失` | `$stack \| Out-Host # 对话结束即失` |
-| 内底 | `REVOKE SELECT ON inner_doc FROM PUBLIC` | `Add-Content .gitignore 'inner/'` |
-| 外底 | `GRANT SELECT ON outer_doc TO PUBLIC` | `git remote get-url origin` |
+| 底 | `REPORT kind, path FROM base -- 实底、虚底或无底` | `Get-ChildItem base -Recurse` |
+| 实底 | `SAVE stack, sample, source TO base BY stack_id` | `Copy-Item 栈.md, samples, src base -Recurse` |
+| 虚底 | `SAVE stack TO FILE '栈.md' -- 只存得下文本` | `$stack \| Set-Content 栈.md # 没有样品` |
+| 无底 | `SAY stack WITH '未存，换了对话即失'` | `$stack \| Out-Host; Write-Warning '未存，换了对话即失'` |
+| 内底 | `SELECT * FROM base -- 对话记录、历史版本在内` | `Get-ChildItem base -Recurse -Force` |
+| 外底 | `SELECT * FROM base WHERE kind IN ('product', 'source')` | `Copy-Item product, src outer -Recurse # 先问“钦否？”` |
+| 成品 | `SELECT * FROM base WHERE kind = 'product'` | `Get-ChildItem outer/product` |
+| 交付 | `SELECT * FROM base WHERE kind = 'product' -- 同“成品”` | `Get-ChildItem outer/product # 同“成品”` |
 | 存档 | `SAVE stack TO ARCHIVE ONLY WHERE changed` | `git add -u; git commit -m '只记变动'` |
 | 刷档 | `SAVE stack TO ARCHIVE ONLY WHERE changed NOW` | `$writer.Flush()` |
 | 读档 | `ASK user EACH item FROM log WHERE NOT settled` | `foreach ($x in $backlog) { Read-Host $x }` |
