@@ -145,7 +145,7 @@ $result | Select-Object Summary
 | 完毕 | `PASS TURN TO ai` | `return # 轮到对方` |
 | 为盼 | `PASS TURN TO ai EXPECT '知悉。' THEN DELIVER` | `'知悉。'; $job \| Wait-Job \| Receive-Job` |
 
-## 四、模块命令，58 个
+## 四、模块命令，60 个
 
 | 用语 | AI-SQL | PowerShell |
 | --- | --- | --- |
@@ -191,6 +191,7 @@ $result | Select-Object Summary
 | 栈底 | `SELECT * FROM stack ORDER BY ord DESC LIMIT 1` | `$stack[-1]` |
 | 查栈 | `REPORT sealed, unsealed, pending, missed FROM stack` | `$stack \| Group-Object State -NoElement` |
 | 捞 | `SELECT * FROM chat EXCEPT stack BY MEANING` | `$said \| Where-Object { $_ -notin $stack.Item }` |
+| 点查 | `SELECT flaw, fix FROM doc LIMIT 5 THEN ASK user -- 准了才修` | `$doc \| Get-Random -Count 5 \| Find-Flaw # 准了才修` |
 | 大栈 | `WHEN COUNT(stack) = 100 OPEN NEW stack` | `if ($stack.Count -ge 100) { New-Stack }` |
 | 巨栈 | `WHEN COUNT(stack) = 1000 OPEN NEW giant_stack` | `$giant = 1..10 \| ForEach-Object { New-Stack }` |
 | 爆栈 | `WHEN stack > capacity SAY '爆栈'` | `if ($size -gt $limit) { throw '爆栈' }` |
@@ -198,6 +199,7 @@ $result | Select-Object Summary
 | 主路 | `SELECT * FROM TRACK 1` | `git switch main` |
 | 支路 | `SELECT * FROM TRACK 2` | `git switch side` |
 | 并路 | `MERGE TRACK 2 INTO TRACK 1 ON CONFLICT ASK user` | `$side.Count; git merge side # 不一致处，由用户选` |
+| 返话 | `SAY message THEN PAUSE UNTIL reply = '已回'` | `$message \| Set-Clipboard; $reply = Read-Host '对方原话'` |
 | 列器 | `SELECT name, state FROM tools` | `Get-Tool \| Select-Object Name, State` |
 | 接 | `GRANT USE ON calendar TO stack 1` | `$stack[1].Tools += '日历'` |
 | 只读 | `GRANT SELECT ON calendar TO stack 1` | `$cal = [IO.File]::OpenRead('日历.ics')` |
